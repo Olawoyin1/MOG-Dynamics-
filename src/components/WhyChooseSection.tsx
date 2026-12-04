@@ -1,182 +1,95 @@
 import { useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { motion, useInView } from 'framer-motion'
-import { Zap, Shield, Network, TrendingDown, Plane, Ship } from 'lucide-react'
+import { ArrowRight } from 'lucide-react'
 
 const reasons = [
   {
-    Icon: Zap,
+    num: '01',
     title: 'Fast Worldwide Delivery',
-    body: 'Optimised global freight routes ensure your shipments reach destinations through the fastest available channels — by air, sea, or road.',
+    body: 'Optimised air, sea, and road freight routes engineered to get your cargo to destination on schedule.',
   },
   {
-    Icon: Shield,
+    num: '02',
     title: 'Safety & Compliance',
-    body: 'We adhere strictly to international freight regulations and customs compliance standards so your cargo stays protected at every stage.',
+    body: 'Strict international customs and freight standards so every shipment stays protected from pickup to handoff.',
   },
   {
-    Icon: Network,
-    title: 'Reliable Shipping Network',
-    body: 'Backed by strategic partnerships with DHL, UPS, FedEx, and ARAMEX for broad global reach and dependable transit schedules.',
+    num: '03',
+    title: 'Reliable Carrier Network',
+    body: 'Direct partnerships with DHL, UPS, FedEx, and ARAMEX for global coverage and predictable transit.',
   },
   {
-    Icon: TrendingDown,
+    num: '04',
     title: 'Cost-Effective Logistics',
-    body: 'Competitive rates across every freight mode, with smart cargo consolidation options that scale for startups and enterprises alike.',
+    body: 'Transparent rates across every mode with smart cargo consolidation for businesses of any size.',
   },
-]
-
-const corridors = [
-  { route: 'Lagos ↔ London & Europe', mode: 'Air / Sea', eta: '2–4 days air' },
-  { route: 'Lagos ↔ Dubai & Middle East', mode: 'Air Freight', eta: '2–3 days air' },
-  { route: 'Lagos ↔ North America', mode: 'Express Air', eta: '3–5 days air' },
-  { route: 'Lagos ↔ Guangzhou & Asia', mode: 'Air / FCL', eta: '4–6 days air' },
-]
-
-const regions = [
-  'West Africa',
-  'East Africa',
-  'Europe',
-  'Middle East',
-  'North America',
-  'Asia Pacific',
-  'South America',
-  'UK & Ireland',
 ]
 
 export default function WhyChooseSection() {
+  const navigate = useNavigate()
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { once: true, margin: '-10%' })
 
   return (
     <section ref={ref} className="bg-[#121117] section-gap overflow-hidden">
       <div className="container-wide">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="section-label"
-        >
-          <span className="label-tag text-[#F59E0B]">Why MOG Dynamics</span>
-        </motion.div>
+        {/* Minimal Editorial Header */}
+        <div className="max-w-2xl mb-12 lg:mb-16">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.4 }}
+            className="section-label"
+          >
+            <span className="label-tag text-[#F59E0B]">Why MOG Dynamics</span>
+          </motion.div>
 
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div className="lg:col-span-6">
-            <div className="overflow-hidden mb-1">
-              <motion.h2
-                initial={{ y: 72 }}
-                animate={inView ? { y: 0 } : {}}
-                transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                className="display-lg text-white"
-              >
-                The choice that
-              </motion.h2>
-            </div>
-            <div className="overflow-hidden mb-8">
-              <motion.h2
-                initial={{ y: 72 }}
-                animate={inView ? { y: 0 } : {}}
-                transition={{ duration: 0.75, delay: 0.07, ease: [0.22, 1, 0.36, 1] }}
-                className="display-lg text-[#F59E0B]"
-              >
-                moves business.
-              </motion.h2>
-            </div>
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            animate={inView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.6, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
+            className="display-lg text-white"
+          >
+            The choice that <span className="text-[#F59E0B]">moves business.</span>
+          </motion.h2>
+        </div>
 
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.2 }}
-              className="font-body text-white/55 text-sm sm:text-base leading-[1.8] mb-8"
-            >
-              MOG Dynamics combines global carrier reach, Nigerian customs expertise, and modern tracking technology to keep your supply chain moving without friction.
-            </motion.p>
-
+        {/* Clean 2x2 Minimal Grid — No cards, no borders, no clutter */}
+        <div className="grid sm:grid-cols-2 gap-x-14 gap-y-12 py-12 border-t border-b border-white/[0.08]">
+          {reasons.map((r, i) => (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              key={r.num}
+              initial={{ opacity: 0, y: 18 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.3, duration: 0.65 }}
-              className="surface rounded-2xl p-6"
+              transition={{ duration: 0.5, delay: 0.08 + i * 0.06 }}
+              className="flex flex-col gap-2.5 max-w-md"
             >
-              <div className="flex items-center justify-between mb-4">
-                <span className="label-tag text-[#F59E0B]">Active Trade Corridors</span>
-                <span className="inline-flex items-center gap-1.5 font-body text-[11px] text-emerald-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Operational
-                </span>
-              </div>
-
-              <div className="flex flex-col gap-2.5 mb-6">
-                {corridors.map(c => (
-                  <div
-                    key={c.route}
-                    className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-[#22202B] border border-white/[0.06]"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      {c.mode.includes('Sea') || c.mode.includes('FCL') ? (
-                        <Ship size={14} className="text-[#F59E0B] flex-shrink-0" />
-                      ) : (
-                        <Plane size={14} className="text-[#F59E0B] flex-shrink-0" />
-                      )}
-                      <span className="font-heading font-semibold text-white text-xs sm:text-sm truncate">
-                        {c.route}
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2 flex-shrink-0">
-                      <span className="hidden sm:inline font-body text-[11px] text-white/45">
-                        {c.mode}
-                      </span>
-                      <span className="font-body text-[11px] text-[#FACC15] bg-[#F59E0B]/15 border border-[#F59E0B]/25 rounded-full px-2.5 py-0.5">
-                        {c.eta}
-                      </span>
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="label-tag text-white/40 mb-3">Coverage Regions</div>
-              <div className="flex flex-wrap gap-2">
-                {regions.map(r => (
-                  <span
-                    key={r}
-                    className="font-body text-xs text-white/65 bg-[#24222D] border border-white/[0.08] rounded-full px-3 py-1"
-                  >
-                    {r}
-                  </span>
-                ))}
-              </div>
+              <span className="font-heading font-bold text-xs tracking-widest text-[#F59E0B]">
+                {r.num}
+              </span>
+              <h3 className="font-heading font-bold text-xl text-white">
+                {r.title}
+              </h3>
+              <p className="font-body text-white/55 text-sm sm:text-base leading-relaxed">
+                {r.body}
+              </p>
             </motion.div>
-          </div>
+          ))}
+        </div>
 
-          <div className="lg:col-span-6 flex flex-col gap-4">
-            {reasons.map((r, i) => {
-              const Icon = r.Icon
-              return (
-                <motion.div
-                  key={r.title}
-                  initial={{ opacity: 0, x: 24 }}
-                  animate={inView ? { opacity: 1, x: 0 } : {}}
-                  transition={{ duration: 0.55, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-                  className="surface rounded-2xl p-6 group hover:border-white/[0.18] transition-colors"
-                >
-                  <div className="flex gap-4 items-start">
-                    <div className="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center bg-[#24222D] border border-white/[0.08] group-hover:bg-[#F59E0B]/15 group-hover:border-[#F59E0B]/30 transition-colors">
-                      <Icon
-                        size={17}
-                        className="text-white/70 group-hover:text-[#F59E0B] transition-colors"
-                      />
-                    </div>
-                    <div>
-                      <h3 className="font-heading font-bold text-white text-base mb-1.5">
-                        {r.title}
-                      </h3>
-                      <p className="font-body text-white/50 text-sm leading-relaxed">
-                        {r.body}
-                      </p>
-                    </div>
-                  </div>
-                </motion.div>
-              )
-            })}
-          </div>
+        {/* Quiet Single-Line Coverage Strip */}
+        <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <p className="font-body text-white/45 text-sm">
+            Operating across West Africa, UK &amp; Europe, Middle East, North America, and Asia Pacific.
+          </p>
+          <button
+            type="button"
+            onClick={() => navigate('/booking')}
+            className="inline-flex items-center gap-2 font-heading font-semibold text-sm text-[#F59E0B] hover:text-[#FBBF24] transition-colors self-start sm:self-auto"
+          >
+            Book a shipment <ArrowRight size={15} />
+          </button>
         </div>
       </div>
     </section>

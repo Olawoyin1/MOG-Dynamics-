@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { MapPin, Phone, Mail, ArrowUpRight, X } from 'lucide-react'
 
@@ -13,15 +14,17 @@ const cols: Record<string, { label: string; target: string }[]> = {
   ],
   Company: [
     { label: 'About Us',           target: '#about' },
-    { label: 'Operations Gallery', target: '#gallery' },
+    { label: 'Operations Gallery', target: '/gallery' },
     { label: 'Partner Carriers',   target: '#services' },
     { label: 'Contact Desk',       target: '#contact' },
   ],
   Support: [
-    { label: 'Track Shipment', target: '#tracking' },
-    { label: 'Cargo Booking',  target: '#booking' },
-    { label: 'FAQ',            target: '#faq' },
-    { label: 'Get a Quote',    target: '#contact' },
+    { label: 'Track Shipment',   target: '/tracking' },
+    { label: 'Cargo Booking',    target: '/booking' },
+    { label: 'Register Account', target: '/signup' },
+    { label: 'Sign In',          target: '/login' },
+    { label: 'FAQ',              target: '#faq' },
+    { label: 'Get a Quote',      target: '#contact' },
   ],
 }
 
@@ -34,10 +37,22 @@ const legalDocs: Record<string, string> = {
     'We use strictly minimal local browser preferences to keep navigation smooth and remember your active shipment tracking tab. No invasive third-party advertising trackers are used on this site.',
 }
 
-const scrollTo = (id: string) => document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
-
 export default function Footer() {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [legalTitle, setLegalTitle] = useState<string | null>(null)
+
+  const handleLink = (target: string) => {
+    if (target.startsWith('/')) {
+      navigate(target)
+      return
+    }
+    if (pathname !== '/') {
+      navigate(`/${target}`)
+      return
+    }
+    document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' })
+  }
 
   return (
     <>
@@ -95,7 +110,7 @@ export default function Footer() {
                       <li key={link.label}>
                         <button
                           type="button"
-                          onClick={() => scrollTo(link.target)}
+                          onClick={() => handleLink(link.target)}
                           className="font-body text-white/50 hover:text-white text-sm transition-colors flex items-center gap-1 group text-left"
                         >
                           <span>{link.label}</span>

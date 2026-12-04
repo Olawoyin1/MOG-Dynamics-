@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import {
   motion,
   useScroll,
@@ -730,6 +731,7 @@ interface ServicesSectionProps {
 }
 
 export default function ServicesSection({ onSelectMethod }: ServicesSectionProps) {
+  const navigate = useNavigate()
   const headerRef = useRef<HTMLDivElement>(null)
   const stackRef = useRef<HTMLDivElement>(null)
   const markerRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -781,7 +783,7 @@ export default function ServicesSection({ onSelectMethod }: ServicesSectionProps
 
   const handleBookService = (method: ShippingMethodId) => {
     onSelectMethod?.(method)
-    document.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth' })
+    navigate(`/booking?method=${method}`)
   }
 
   return (

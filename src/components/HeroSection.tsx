@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 
 function LeftLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }) {
@@ -704,6 +705,7 @@ function MobileLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }
 }
 
 export default function HeroSection() {
+  const navigate = useNavigate()
   const reduceMotion = Boolean(useReducedMotion())
 
   return (
@@ -740,14 +742,14 @@ export default function HeroSection() {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
                 type="button"
-                onClick={() => document.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => navigate('/booking')}
                 className="btn btn-primary w-[220px] sm:w-auto px-7 py-3.5 text-sm font-semibold"
               >
                 Book now
               </button>
               <button
                 type="button"
-                onClick={() => document.querySelector('#tracking')?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => navigate('/tracking')}
                 className="btn btn-ghost w-[220px] sm:w-auto px-7 py-3.5 text-sm font-semibold"
               >
                 Track a shipment

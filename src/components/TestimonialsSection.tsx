@@ -2,14 +2,115 @@ import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { ShoppingBag, Factory, HeartPulse, Briefcase, MessageSquarePlus, Mail, CheckCircle2 } from 'lucide-react'
 
-const partners = [
-  { name: 'DHL',    sub: 'Express Global',  textColor: '#FFCC00', bg: '#B91C1C' },
-  { name: 'UPS',    sub: 'Worldwide Air',   textColor: '#2B170E', bg: '#EAB308' },
-  { name: 'ARAMEX', sub: 'MENA & Africa',   textColor: '#FFFFFF', bg: '#DC2626' },
-  { name: 'FedEx',  sub: 'Priority Cargo',  textColor: '#FF7A2F', bg: '#3B0764' },
+type PartnerId = 'dhl' | 'ups' | 'aramex' | 'fedex'
+
+const partners: { id: PartnerId; name: string }[] = [
+  { id: 'dhl', name: 'DHL' },
+  { id: 'ups', name: 'UPS' },
+  { id: 'fedex', name: 'FedEx' },
+  { id: 'aramex', name: 'Aramex' },
 ]
 
 const marqueeItems = [...partners, ...partners, ...partners, ...partners]
+
+function PartnerLogo({ id }: { id: PartnerId }) {
+  if (id === 'dhl') {
+    return (
+      <svg viewBox="0 0 132 32" fill="none" className="h-7 w-auto" aria-label="DHL">
+        <rect x="0" y="11" width="16" height="2" fill="currentColor" opacity="0.5" />
+        <rect x="0" y="15" width="13" height="2" fill="currentColor" opacity="0.5" />
+        <rect x="0" y="19" width="10" height="2" fill="currentColor" opacity="0.5" />
+        <text
+          x="22"
+          y="23"
+          fill="currentColor"
+          fontFamily="Bricolage Grotesque, sans-serif"
+          fontWeight="900"
+          fontStyle="italic"
+          fontSize="22"
+          letterSpacing="-0.03em"
+        >
+          DHL
+        </text>
+        <rect x="74" y="11" width="16" height="2" fill="#F59E0B" opacity="0.9" />
+        <rect x="77" y="15" width="13" height="2" fill="#F59E0B" opacity="0.9" />
+        <rect x="80" y="19" width="10" height="2" fill="#F59E0B" opacity="0.9" />
+      </svg>
+    )
+  }
+
+  if (id === 'ups') {
+    return (
+      <svg viewBox="0 0 96 34" fill="none" className="h-8 w-auto" aria-label="UPS">
+        <path
+          d="M6 5.5 C12 3.5 22 3.5 28 5.5 V17.5 C28 24.5 20.5 28.5 17 30 C13.5 28.5 6 24.5 6 17.5 V5.5 Z"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          fill="none"
+        />
+        <path d="M6 10.5 C14 8.5 21 8.5 28 10.5" stroke="#F59E0B" strokeWidth="1.6" />
+        <text
+          x="10"
+          y="22.5"
+          fill="currentColor"
+          fontFamily="Bricolage Grotesque, sans-serif"
+          fontWeight="800"
+          fontSize="10"
+          letterSpacing="-0.02em"
+        >
+          ups
+        </text>
+        <text
+          x="36"
+          y="22"
+          fill="currentColor"
+          fontFamily="Bricolage Grotesque, sans-serif"
+          fontWeight="700"
+          fontSize="16"
+          letterSpacing="-0.02em"
+          opacity="0.85"
+        >
+          UPS
+        </text>
+      </svg>
+    )
+  }
+
+  if (id === 'fedex') {
+    return (
+      <svg viewBox="0 0 112 32" fill="none" className="h-7 w-auto" aria-label="FedEx">
+        <text
+          x="4"
+          y="23"
+          fontFamily="Bricolage Grotesque, sans-serif"
+          fontWeight="800"
+          fontSize="21"
+          letterSpacing="-0.04em"
+        >
+          <tspan fill="currentColor">Fed</tspan>
+          <tspan fill="#F59E0B">Ex</tspan>
+        </text>
+      </svg>
+    )
+  }
+
+  return (
+    <svg viewBox="0 0 124 32" fill="none" className="h-7 w-auto" aria-label="Aramex">
+      <circle cx="9" cy="17" r="3.5" fill="#F59E0B" />
+      <text
+        x="18"
+        y="22"
+        fill="currentColor"
+        fontFamily="Bricolage Grotesque, sans-serif"
+        fontWeight="700"
+        fontSize="19"
+        letterSpacing="-0.03em"
+      >
+        aramex
+      </text>
+    </svg>
+  )
+}
 
 const sectors = [
   { Icon: ShoppingBag, title: 'E-Commerce & Retail',  desc: 'Inventory replenishment and doorstep fulfillment.' },
@@ -68,29 +169,38 @@ export default function TestimonialsSection() {
         </div>
       </div>
 
-      {/* Flat horizontal carrier marquee */}
+      {/* Clean borderless carrier logo marquee with faint edge fades */}
       <div className="container-wide mb-14">
-        <div className="relative overflow-hidden rounded-2xl border border-white/[0.06] bg-[#16151D] py-5">
+        <div className="relative overflow-hidden py-5">
+          {/* Left faint fade */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-10 flex">
+            <div className="w-4 bg-[#121117]" />
+            <div className="w-3 bg-[#121117]/85" />
+            <div className="w-3 bg-[#121117]/65" />
+            <div className="w-3 bg-[#121117]/45" />
+            <div className="w-3 bg-[#121117]/25" />
+            <div className="w-3 bg-[#121117]/10" />
+          </div>
+
+          {/* Right faint fade */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-10 flex">
+            <div className="w-3 bg-[#121117]/10" />
+            <div className="w-3 bg-[#121117]/25" />
+            <div className="w-3 bg-[#121117]/45" />
+            <div className="w-3 bg-[#121117]/65" />
+            <div className="w-3 bg-[#121117]/85" />
+            <div className="w-4 bg-[#121117]" />
+          </div>
+
           <div className="flex" style={{ width: 'max-content' }}>
-            <div className="marquee-track flex gap-4 px-4">
+            <div className="marquee-track flex items-center gap-14 sm:gap-20 px-10">
               {marqueeItems.map((p, i) => (
                 <div
-                  key={i}
-                  className="flex-shrink-0 h-16 px-7 rounded-2xl flex items-center gap-3.5 border border-white/10"
-                  style={{ background: p.bg, minWidth: 185 }}
+                  key={`${p.id}-${i}`}
+                  title={p.name}
+                  className="flex-shrink-0 text-white/60 hover:text-white transition-colors duration-200 flex items-center"
                 >
-                  <span
-                    className="font-heading font-black text-lg tracking-tight"
-                    style={{ color: p.textColor }}
-                  >
-                    {p.name}
-                  </span>
-                  <span
-                    className="font-body text-[11px] opacity-85 border-l pl-3"
-                    style={{ color: p.textColor, borderColor: 'rgba(255,255,255,0.22)' }}
-                  >
-                    {p.sub}
-                  </span>
+                  <PartnerLogo id={p.id} />
                 </div>
               ))}
             </div>

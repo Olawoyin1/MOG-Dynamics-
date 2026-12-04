@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
 import { UserPlus, ClipboardList, PackageCheck, Navigation, ArrowRight } from 'lucide-react'
 
@@ -30,6 +31,7 @@ const steps = [
 ]
 
 export default function ProcessSection() {
+  const navigate = useNavigate()
   const ref = useRef<HTMLElement>(null)
   const inView = useInView(ref, { once: true, margin: '-10%' })
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
@@ -130,7 +132,7 @@ export default function ProcessSection() {
           <button
             type="button"
             className="btn btn-primary px-7 py-3"
-            onClick={() => document.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth' })}
+            onClick={() => navigate('/booking')}
           >
             Book a Shipment <ArrowRight size={15} />
           </button>

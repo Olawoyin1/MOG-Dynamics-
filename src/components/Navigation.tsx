@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react'
 
@@ -14,26 +15,27 @@ const links: NavLink[] = [
   { label: 'Services', href: '#services' },
   {
     label: 'Tracking',
-    href: '#tracking',
+    href: '/tracking',
     sub: [
       { label: 'Track Export', tab: 'export' },
       { label: 'Track Import', tab: 'import' },
       { label: 'Track Local',  tab: 'local' },
     ],
   },
-  { label: 'Booking',  href: '#booking' },
+  { label: 'Booking',  href: '/booking' },
   { label: 'About',    href: '#about' },
-  { label: 'Gallery',  href: '#gallery' },
+  { label: 'Gallery',  href: '/gallery' },
   { label: 'FAQ',      href: '#faq' },
   { label: 'Contact',  href: '#contact' },
 ]
 
 interface NavigationProps {
-  onSelectTrackTab?: (tab: TrackingTab) => void
   onOpenPortal?: () => void
 }
 
-export default function Navigation({ onSelectTrackTab, onOpenPortal }: NavigationProps) {
+export default function Navigation({ onOpenPortal }: NavigationProps) {
+  const navigate = useNavigate()
+  const { pathname } = useLocation()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [dropdown, setDropdown] = useState<string | null>(null)
@@ -46,7 +48,8 @@ export default function Navigation({ onSelectTrackTab, onOpenPortal }: Navigatio
   }, [])
 
   useEffect(() => {
-    const ids = ['home', ...links.map(l => l.href.replace('#', ''))]
+    if (pathname !== '/') return
+    const ids = ['home', ...links.filter(l => l.href.startsWith('#')).map(l => l.href.replace('#', ''))]
     const sections = ids
       .map(id => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el))
@@ -65,7 +68,7 @@ export default function Navigation({ onSelectTrackTab, onOpenPortal }: Navigatio
     )
     sections.forEach(s => obs.observe(s))
     return () => obs.disconnect()
-  }, [])
+  }, [pathname])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -78,8 +81,17 @@ export default function Navigation({ onSelectTrackTab, onOpenPortal }: Navigatio
   const go = (href: string, tab?: TrackingTab) => {
     setOpen(false)
     setDropdown(null)
-    if (tab && onSelectTrackTab) {
-      onSelectTrackTab(tab)
+    if (href.startsWith('/')) {
+      navigate(tab ? `${href}?tab=${tab}` : href)
+      return
+    }
+    if (pathname !== '/') {
+      navigate(`/${href}`)
+      return
+    }
+    if (href === '#home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      return
     }
     document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
   }
@@ -112,7 +124,9 @@ export default function Navigation({ onSelectTrackTab, onOpenPortal }: Navigatio
             {/* Desktop nav */}
             <nav className="hidden lg:flex items-center gap-1">
               {links.map(link => {
-                const isActive = activeId === link.href.replace('#', '')
+                const isActive = link.href.startsWith('/')
+                  ? pathname === link.href
+                  : pathname === '/' && activeId === link.href.replace('#', '')
                 return (
                   <div
                     key={link.label}
@@ -171,21 +185,21 @@ export default function Navigation({ onSelectTrackTab, onOpenPortal }: Navigatio
             </nav>
           </div>
 
-          {/* Right: Pill CTAs matching reference */}
+          {/* Right: Pill CTAs */}
           <div className="hidden lg:flex items-center gap-2.5">
             <button
               type="button"
-              onClick={() => onOpenPortal?.()}
+              onClick={() => go('/login')}
               className="btn btn-ghost text-sm px-5 py-2.5"
             >
-              Log in
+              Sign In
             </button>
             <button
               type="button"
-              onClick={() => go('#booking')}
+              onClick={() => go('/signup')}
               className="btn btn-primary text-sm px-5 py-2.5"
             >
-              Book now
+              Sign Up
             </button>
           </div>
 
@@ -268,20 +282,17 @@ export default function Navigation({ onSelectTrackTab, onOpenPortal }: Navigatio
               <div className="mt-auto pt-6 border-t border-white/[0.08] flex flex-col gap-2.5">
                 <button
                   type="button"
-                  onClick={() => {
-                    setOpen(false)
-                    onOpenPortal?.()
-                  }}
+                  onClick={() => go('/login')}
                   className="btn btn-ghost w-full"
                 >
-                  Log in
+                  Sign In
                 </button>
                 <button
                   type="button"
-                  onClick={() => go('#booking')}
+                  onClick={() => go('/signup')}
                   className="btn btn-primary w-full"
                 >
-                  Book now
+                  Sign Up
                 </button>
               </div>
             </motion.div>
