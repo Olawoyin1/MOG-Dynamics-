@@ -20,6 +20,7 @@ const cols: Record<string, { label: string; target: string }[]> = {
   Support: [
     { label: 'Track Shipment', target: '#tracking' },
     { label: 'Cargo Booking',  target: '#booking' },
+    { label: 'FAQ',            target: '#faq' },
     { label: 'Get a Quote',    target: '#contact' },
   ],
 }

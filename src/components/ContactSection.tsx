@@ -84,7 +84,7 @@ export default function ContactSection() {
   const [sent, setSent] = useState(false)
 
   return (
-    <section id="contact" ref={ref} className="bg-[#16151D] section-gap overflow-hidden">
+    <section id="contact" ref={ref} className="bg-[#121117] section-gap overflow-hidden">
       <div className="container-wide">
         <motion.div
           initial={{ opacity: 0, y: 14 }}

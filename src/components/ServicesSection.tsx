@@ -8,8 +8,6 @@ import {
 } from 'framer-motion'
 import {
   ArrowUpRight,
-  ChevronLeft,
-  ChevronRight,
   CheckCircle2,
   Package,
   Truck,
@@ -794,51 +792,13 @@ export default function ServicesSection({ onSelectMethod }: ServicesSectionProps
       <div className="container-wide w-full">
         {/* Sticky Top Header + Connected Freight Highway Bar */}
         <div ref={headerRef} className="sticky top-20 z-30 bg-[#121117] pt-2 pb-4 mb-4">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
-            <div>
-              <div className="section-label mb-1.5">
-                <span className="label-tag text-[#F59E0B]">What We Do</span>
-              </div>
-              <h2 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-white">
-                Logistics <span className="text-[#F59E0B]">without limits.</span>
-              </h2>
+          <div className="mb-4">
+            <div className="section-label mb-1.5">
+              <span className="label-tag text-[#F59E0B]">What We Do</span>
             </div>
-
-            <div className="flex items-center gap-2.5 self-start sm:self-auto">
-              <button
-                type="button"
-                aria-label="Previous service"
-                disabled={activeIndex === 0}
-                onClick={() => jumpToStage(Math.max(0, activeIndex - 1))}
-                className="w-8 h-8 rounded-full bg-[#1F1E28] border border-white/[0.08] flex items-center justify-center text-white/75 hover:text-white hover:border-white/25 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-              >
-                <ChevronLeft size={15} />
-              </button>
-              <div className="flex items-center gap-1.5 px-1">
-                {services.map((s, idx) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    aria-label={`View ${s.title}`}
-                    onClick={() => jumpToStage(idx)}
-                    className={`h-1.5 rounded-full transition-all duration-200 ${
-                      idx === activeIndex
-                        ? 'w-5 bg-[#F59E0B]'
-                        : 'w-1.5 bg-white/20 hover:bg-white/40'
-                    }`}
-                  />
-                ))}
-              </div>
-              <button
-                type="button"
-                aria-label="Next service"
-                disabled={activeIndex === services.length - 1}
-                onClick={() => jumpToStage(Math.min(services.length - 1, activeIndex + 1))}
-                className="w-8 h-8 rounded-full bg-[#1F1E28] border border-white/[0.08] flex items-center justify-center text-white/75 hover:text-white hover:border-white/25 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
-              >
-                <ChevronRight size={15} />
-              </button>
-            </div>
+            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-white">
+              Logistics <span className="text-[#F59E0B]">without limits.</span>
+            </h2>
           </div>
 
           {/* Highway Bar with Moving Semi-Truck */}

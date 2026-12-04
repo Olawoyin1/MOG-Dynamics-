@@ -11,6 +11,7 @@ import TrackingSection from '../components/TrackingSection'
 import BookingSection from '../components/BookingSection'
 import GallerySection from '../components/GallerySection'
 import TestimonialsSection from '../components/TestimonialsSection'
+import FaqSection from '../components/FaqSection'
 import ContactSection from '../components/ContactSection'
 import Footer from '../components/Footer'
 
@@ -48,6 +49,7 @@ export default function HomePage() {
       <BookingSection preselectedMethod={bookingMethod} />
       <GallerySection />
       <TestimonialsSection />
+      <FaqSection />
       <ContactSection />
       <Footer />
 

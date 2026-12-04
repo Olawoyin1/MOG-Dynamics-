@@ -24,6 +24,7 @@ const links: NavLink[] = [
   { label: 'Booking',  href: '#booking' },
   { label: 'About',    href: '#about' },
   { label: 'Gallery',  href: '#gallery' },
+  { label: 'FAQ',      href: '#faq' },
   { label: 'Contact',  href: '#contact' },
 ]
 
