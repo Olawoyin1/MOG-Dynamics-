@@ -4,6 +4,7 @@ import Lenis from 'lenis'
 import Navigation from './components/Navigation'
 import Footer from './components/Footer'
 import ClientPortalModal from './components/ClientPortalModal'
+import { ThemeProvider } from './context/ThemeContext'
 import HomePage from './pages/HomePage'
 import TrackingPage from './pages/TrackingPage'
 import BookingPage from './pages/BookingPage'
@@ -76,8 +77,10 @@ function AppShell() {
 
 export default function App() {
   return (
-    <BrowserRouter>
-      <AppShell />
-    </BrowserRouter>
+    <ThemeProvider>
+      <BrowserRouter>
+        <AppShell />
+      </BrowserRouter>
+    </ThemeProvider>
   )
 }

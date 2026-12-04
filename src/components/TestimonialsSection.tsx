@@ -174,22 +174,22 @@ export default function TestimonialsSection() {
         <div className="relative overflow-hidden py-5">
           {/* Left faint fade */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-0 z-10 flex">
-            <div className="w-4 bg-[#121117]" />
-            <div className="w-3 bg-[#121117]/85" />
-            <div className="w-3 bg-[#121117]/65" />
-            <div className="w-3 bg-[#121117]/45" />
-            <div className="w-3 bg-[#121117]/25" />
-            <div className="w-3 bg-[#121117]/10" />
+            <div className="w-4 marquee-fade-100" />
+            <div className="w-3 marquee-fade-85" />
+            <div className="w-3 marquee-fade-65" />
+            <div className="w-3 marquee-fade-45" />
+            <div className="w-3 marquee-fade-25" />
+            <div className="w-3 marquee-fade-10" />
           </div>
 
           {/* Right faint fade */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 z-10 flex">
-            <div className="w-3 bg-[#121117]/10" />
-            <div className="w-3 bg-[#121117]/25" />
-            <div className="w-3 bg-[#121117]/45" />
-            <div className="w-3 bg-[#121117]/65" />
-            <div className="w-3 bg-[#121117]/85" />
-            <div className="w-4 bg-[#121117]" />
+            <div className="w-3 marquee-fade-10" />
+            <div className="w-3 marquee-fade-25" />
+            <div className="w-3 marquee-fade-45" />
+            <div className="w-3 marquee-fade-65" />
+            <div className="w-3 marquee-fade-85" />
+            <div className="w-4 marquee-fade-100" />
           </div>
 
           <div className="flex" style={{ width: 'max-content' }}>

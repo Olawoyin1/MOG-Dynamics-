@@ -433,7 +433,7 @@ export default function SignupPage() {
       <main className="min-h-screen w-full bg-[#121117] flex flex-col justify-center items-center p-6">
         <div className="mb-8">
           <Link to="/" aria-label="MOG Dynamics Home">
-            <img src="/Images/logo.png" alt="MOG Dynamics" className="h-10 w-auto brightness-0 invert" />
+            <img src="/Images/logo.png" alt="MOG Dynamics" className="h-10 w-auto brand-logo" />
           </Link>
         </div>
 

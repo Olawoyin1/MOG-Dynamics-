@@ -137,7 +137,7 @@ function OperationScene({
 
   return (
     <div
-      className={`relative w-full ${heightCls} rounded-xl bg-[#121117] border border-white/[0.06] overflow-hidden flex items-center justify-center p-4`}
+      className={`theme-dark-canvas relative w-full ${heightCls} rounded-xl bg-[#121117] border border-white/[0.06] overflow-hidden flex items-center justify-center p-4`}
     >
       {/* Subtle architectural grid lines */}
       <svg

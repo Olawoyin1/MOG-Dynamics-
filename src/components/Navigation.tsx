@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react'
+import ThemeToggle from './ThemeToggle'
 
 export type TrackingTab = 'export' | 'import' | 'local'
 
@@ -117,7 +118,7 @@ export default function Navigation({ onOpenPortal }: NavigationProps) {
               <img
                 src="/Images/logo.png"
                 alt="MOG Dynamics"
-                className="h-9 sm:h-10 w-auto brightness-0 invert"
+                className="h-9 sm:h-10 w-auto brand-logo"
               />
             </button>
 
@@ -185,8 +186,9 @@ export default function Navigation({ onOpenPortal }: NavigationProps) {
             </nav>
           </div>
 
-          {/* Right: Pill CTAs */}
+          {/* Right: Theme Switch & Pill CTAs */}
           <div className="hidden lg:flex items-center gap-2.5">
+            <ThemeToggle />
             <button
               type="button"
               onClick={() => go('/login')}
@@ -203,15 +205,18 @@ export default function Navigation({ onOpenPortal }: NavigationProps) {
             </button>
           </div>
 
-          {/* Mobile toggle */}
-          <button
-            type="button"
-            aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen(v => !v)}
-            className="lg:hidden w-10 h-10 rounded-full bg-[#1D1C26] border border-white/[0.08] flex items-center justify-center text-white/80 hover:text-white transition-colors"
-          >
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          {/* Mobile controls */}
+          <div className="lg:hidden flex items-center gap-2">
+            <ThemeToggle />
+            <button
+              type="button"
+              aria-label={open ? 'Close menu' : 'Open menu'}
+              onClick={() => setOpen(v => !v)}
+              className="w-10 h-10 rounded-full bg-[#1D1C26] border border-white/[0.08] flex items-center justify-center text-white/80 hover:text-white transition-colors"
+            >
+              {open ? <X size={18} /> : <Menu size={18} />}
+            </button>
+          </div>
         </div>
       </header>
 
@@ -239,7 +244,7 @@ export default function Navigation({ onOpenPortal }: NavigationProps) {
                 <img
                   src="/Images/logo.png"
                   alt="MOG Dynamics"
-                  className="h-8 w-auto brightness-0 invert"
+                  className="h-8 w-auto brand-logo"
                 />
                 <button
                   type="button"

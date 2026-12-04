@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
+import ThemeToggle from './ThemeToggle'
 
 export type AuthShowcaseVariant = 'regular' | 'sme' | 'login'
 
@@ -12,7 +13,7 @@ function AuthShowcaseGraphic({
   reduceMotion: boolean
 }) {
   return (
-    <div className="rounded-2xl bg-[#121117] border border-white/[0.06] p-3.5 overflow-hidden">
+    <div className="theme-dark-canvas rounded-2xl bg-[#121117] border border-white/[0.06] p-3.5 overflow-hidden">
       <svg viewBox="0 0 320 142" fill="none" className="w-full max-h-28 h-auto" aria-hidden="true">
         <circle cx="160" cy="74" r="54" fill="#1A1922" />
 
@@ -136,13 +137,16 @@ export default function AuthSplitShell({
     >
       {/* Left Static Showcase Section */}
       <aside className="w-full md:w-[40%] lg:w-[42%] md:h-full md:shrink-0 bg-[#16151D] border-b md:border-b-0 md:border-r border-white/[0.07] md:overflow-hidden flex flex-col justify-between gap-4 p-6 sm:p-7 lg:p-9">
-        <Link to="/" className="inline-flex self-start" aria-label="MOG Dynamics Home">
-          <img
-            src="/Images/logo.png"
-            alt="MOG Dynamics"
-            className="h-8 sm:h-9 w-auto brightness-0 invert"
-          />
-        </Link>
+        <div className="flex items-center justify-between gap-4">
+          <Link to="/" className="inline-flex self-start" aria-label="MOG Dynamics Home">
+            <img
+              src="/Images/logo.png"
+              alt="MOG Dynamics"
+              className="h-8 sm:h-9 w-auto brand-logo"
+            />
+          </Link>
+          <ThemeToggle />
+        </div>
 
         <div className="flex flex-col gap-4 my-auto">
           <div>
