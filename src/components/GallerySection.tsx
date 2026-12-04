@@ -38,8 +38,8 @@ const items: GalleryItem[] = [
     detail: 'Priority tarmac loading and express air charter coordination connecting Lagos to Europe, UAE, North America, and Asia.',
     Icon: Plane,
     bentoCol: 'md:col-span-2 md:row-span-2',
-    iconBg: 'bg-[#FF5C1A]/15 border-[#FF5C1A]/30',
-    iconColor: 'text-[#FF5C1A]',
+    iconBg: 'bg-[#F59E0B]/15 border-[#F59E0B]/30',
+    iconColor: 'text-[#F59E0B]',
   },
   {
     id: 2,
@@ -82,8 +82,8 @@ const items: GalleryItem[] = [
     detail: 'Dedicated haulage vans and box trucks connecting Lagos to Abuja, Port Harcourt, Kano, and Ibadan.',
     Icon: Truck,
     bentoCol: 'md:col-span-2 md:row-span-1',
-    iconBg: 'bg-[#FF5C1A]/15 border-[#FF5C1A]/30',
-    iconColor: 'text-[#FF5C1A]',
+    iconBg: 'bg-[#F59E0B]/15 border-[#F59E0B]/30',
+    iconColor: 'text-[#F59E0B]',
   },
   {
     id: 6,
@@ -104,8 +104,8 @@ const items: GalleryItem[] = [
     detail: 'Pre-clearance documentation review and security screening to prevent airport delays on urgent freight.',
     Icon: Plane,
     bentoCol: 'md:col-span-2 md:row-span-1',
-    iconBg: 'bg-[#FF5C1A]/15 border-[#FF5C1A]/30',
-    iconColor: 'text-[#FF5C1A]',
+    iconBg: 'bg-[#F59E0B]/15 border-[#F59E0B]/30',
+    iconColor: 'text-[#F59E0B]',
   },
   {
     id: 8,
@@ -143,13 +143,13 @@ export default function GallerySection() {
     <section id="gallery" className="bg-[#16151D] section-gap overflow-hidden">
       <div className="container-wide">
         <div className="section-label">
-          <span className="label-tag text-[#FF5C1A]">Operations Gallery</span>
+          <span className="label-tag text-[#F59E0B]">Operations Gallery</span>
         </div>
 
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
             <h2 className="display-lg text-white">A closer look at</h2>
-            <h2 className="display-lg text-[#FF5C1A]">how we move the world.</h2>
+            <h2 className="display-lg text-[#F59E0B]">how we move the world.</h2>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -163,7 +163,7 @@ export default function GallerySection() {
                 }}
                 className={`font-body text-xs px-4 py-2 rounded-full border transition-colors ${
                   active === c
-                    ? 'bg-[#FF5C1A] border-[#FF5C1A] text-white'
+                    ? 'bg-[#F59E0B] border-[#F59E0B] text-[#121117] font-medium'
                     : 'border-white/[0.09] bg-[#22202B] text-white/60 hover:text-white hover:border-white/25'
                 }`}
               >
@@ -202,8 +202,8 @@ export default function GallerySection() {
                     <span className="label-tag text-white/60 bg-[#24222D] border border-white/[0.08] px-3 py-1 rounded-full">
                       {item.cat}
                     </span>
-                    <div className="w-7 h-7 rounded-full bg-[#24222D] border border-white/[0.08] flex items-center justify-center opacity-70 group-hover:opacity-100 group-hover:border-[#FF5C1A]/50 transition-all">
-                      <Maximize2 size={12} className="text-white/75 group-hover:text-[#FF5C1A]" />
+                    <div className="w-7 h-7 rounded-full bg-[#24222D] border border-white/[0.08] flex items-center justify-center opacity-70 group-hover:opacity-100 group-hover:border-[#F59E0B]/50 transition-all">
+                      <Maximize2 size={12} className="text-white/75 group-hover:text-[#F59E0B]" />
                     </div>
                   </div>
 
@@ -245,7 +245,7 @@ export default function GallerySection() {
               className="relative max-w-xl w-full rounded-3xl overflow-hidden bg-[#1A1922] border border-white/[0.1] p-7 sm:p-9"
             >
               <div className="flex items-center justify-between mb-6">
-                <span className="label-tag text-[#FF5C1A] bg-[#FF5C1A]/15 border border-[#FF5C1A]/30 px-3 py-1 rounded-full">
+                <span className="label-tag text-[#F59E0B] bg-[#F59E0B]/15 border border-[#F59E0B]/30 px-3 py-1 rounded-full">
                   {lightItem.cat} Operations
                 </span>
                 <button

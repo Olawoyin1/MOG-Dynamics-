@@ -6,8 +6,8 @@
   --color-ink-3:      #1D1C26;
   --color-surface:    #1A1922;
   --color-border:     rgba(255, 255, 255, 0.08);
-  --color-orange:     #FF5C1A;
-  --color-orange-dim: rgba(255, 92, 26, 0.12);
+  --color-orange:     #F59E0B;
+  --color-orange-dim: rgba(245, 158, 11, 0.12);
   --color-white:      #FFFFFF;
   --color-muted:      rgba(255, 255, 255, 0.55);
   --color-muted-2:    rgba(255, 255, 255, 0.22);
@@ -46,8 +46,8 @@ html.lenis { height: auto; }
 /* ─── Scrollbar & Selection ─── */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: #121117; }
-::-webkit-scrollbar-thumb { background: #FF5C1A; border-radius: 9999px; }
-::selection { background: rgba(255, 92, 26, 0.25); color: #FFFFFF; }
+::-webkit-scrollbar-thumb { background: #F59E0B; border-radius: 9999px; }
+::selection { background: rgba(245, 158, 11, 0.25); color: #FFFFFF; }
 
 /* ─── Typography & Layout Components (flat, zero gradients, zero shadows) ─── */
 @layer components {
@@ -88,7 +88,7 @@ html.lenis { height: auto; }
 
   /* Solid accent color (no gradient) */
   .text-gradient {
-    color: #FF5C1A;
+    color: #F59E0B;
   }
 
   .surface {
@@ -102,8 +102,8 @@ html.lenis { height: auto; }
   }
 
   .glass-orange {
-    background-color: rgba(255, 92, 26, 0.12);
-    border: 1px solid rgba(255, 92, 26, 0.28);
+    background-color: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(245, 158, 11, 0.28);
   }
 
   .btn {
@@ -139,12 +139,12 @@ html.lenis { height: auto; }
   }
 
   .btn-accent {
-    background-color: #FF5C1A;
-    color: #FFFFFF;
+    background-color: #F59E0B;
+    color: #121117;
   }
 
   .btn-accent:hover {
-    background-color: #FF6E33;
+    background-color: #FBBF24;
     transform: translateY(-1px);
   }
 
@@ -226,7 +226,7 @@ html.lenis { height: auto; }
     display: block;
     width: 1.25rem;
     height: 2px;
-    background-color: #FF5C1A;
+    background-color: #F59E0B;
     flex-shrink: 0;
   }
 }

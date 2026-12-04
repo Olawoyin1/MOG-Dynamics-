@@ -33,7 +33,7 @@ export default function TestimonialsSection() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           className="section-label"
         >
-          <span className="label-tag text-[#FF5C1A]">Partners &amp; Sectors</span>
+          <span className="label-tag text-[#F59E0B]">Partners &amp; Sectors</span>
         </motion.div>
 
         <div className="grid lg:grid-cols-12 gap-6 items-end mb-12 lg:mb-14">
@@ -50,7 +50,7 @@ export default function TestimonialsSection() {
               initial={{ y: 64 }}
               animate={inView ? { y: 0 } : {}}
               transition={{ duration: 0.75, delay: 0.07, ease: [0.22, 1, 0.36, 1] }}
-              className="display-lg text-[#FF5C1A]"
+              className="display-lg text-[#F59E0B]"
             >
               world-class carriers.
             </motion.h2>
@@ -106,15 +106,15 @@ export default function TestimonialsSection() {
             transition={{ delay: 0.28 }}
             className="lg:col-span-7 surface rounded-2xl p-6 sm:p-8"
           >
-            <div className="label-tag text-[#FF5C1A] mb-5">Industries We Move</div>
+            <div className="label-tag text-[#F59E0B] mb-5">Industries We Move</div>
             <div className="grid sm:grid-cols-2 gap-4">
               {sectors.map(({ Icon, title, desc }) => (
                 <div
                   key={title}
                   className="rounded-xl p-4 bg-[#22202B] border border-white/[0.06] flex items-start gap-3.5"
                 >
-                  <div className="w-9 h-9 rounded-lg bg-[#FF5C1A]/15 border border-[#FF5C1A]/25 flex items-center justify-center flex-shrink-0">
-                    <Icon size={16} className="text-[#FF5C1A]" />
+                  <div className="w-9 h-9 rounded-lg bg-[#F59E0B]/15 border border-[#F59E0B]/25 flex items-center justify-center flex-shrink-0">
+                    <Icon size={16} className="text-[#F59E0B]" />
                   </div>
                   <div>
                     <div className="font-heading font-semibold text-white text-sm mb-1">
@@ -137,8 +137,8 @@ export default function TestimonialsSection() {
           >
             {storySent ? (
               <div className="my-auto text-center py-6">
-                <div className="w-12 h-12 rounded-full bg-[#FF5C1A]/15 border border-[#FF5C1A]/30 flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle2 size={22} className="text-[#FF5C1A]" />
+                <div className="w-12 h-12 rounded-full bg-[#F59E0B]/15 border border-[#F59E0B]/30 flex items-center justify-center mx-auto mb-4">
+                  <CheckCircle2 size={22} className="text-[#F59E0B]" />
                 </div>
                 <h3 className="font-heading font-bold text-lg text-white mb-1.5">
                   Thank you for sharing!
@@ -167,7 +167,7 @@ export default function TestimonialsSection() {
                 className="flex flex-col gap-3"
               >
                 <div className="flex items-center justify-between mb-1">
-                  <span className="label-tag text-[#FF5C1A]">Share Feedback</span>
+                  <span className="label-tag text-[#F59E0B]">Share Feedback</span>
                   <button
                     type="button"
                     onClick={() => setFeedbackOpen(false)}
@@ -181,13 +181,13 @@ export default function TestimonialsSection() {
                   placeholder="Your name"
                   value={story.name}
                   onChange={e => setStory({ ...story, name: e.target.value })}
-                  className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-3.5 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#FF5C1A]"
+                  className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-3.5 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B]"
                 />
                 <input
                   placeholder="Company (optional)"
                   value={story.company}
                   onChange={e => setStory({ ...story, company: e.target.value })}
-                  className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-3.5 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#FF5C1A]"
+                  className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-3.5 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B]"
                 />
                 <textarea
                   required
@@ -195,7 +195,7 @@ export default function TestimonialsSection() {
                   placeholder="How was your shipment experience?"
                   value={story.note}
                   onChange={e => setStory({ ...story, note: e.target.value })}
-                  className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-3.5 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#FF5C1A] resize-none"
+                  className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-3.5 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B] resize-none"
                 />
                 <button type="submit" className="btn btn-primary text-xs w-full">
                   Submit Feedback
@@ -205,7 +205,7 @@ export default function TestimonialsSection() {
               <>
                 <div>
                   <div className="w-10 h-10 rounded-xl bg-[#24222D] border border-white/[0.08] flex items-center justify-center mb-5">
-                    <MessageSquarePlus size={18} className="text-[#FF5C1A]" />
+                    <MessageSquarePlus size={18} className="text-[#F59E0B]" />
                   </div>
                   <h3 className="font-heading font-bold text-xl text-white mb-2.5">
                     Shipped with us recently?

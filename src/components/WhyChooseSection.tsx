@@ -55,7 +55,7 @@ export default function WhyChooseSection() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           className="section-label"
         >
-          <span className="label-tag text-[#FF5C1A]">Why MOG Dynamics</span>
+          <span className="label-tag text-[#F59E0B]">Why MOG Dynamics</span>
         </motion.div>
 
         <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
@@ -75,7 +75,7 @@ export default function WhyChooseSection() {
                 initial={{ y: 72 }}
                 animate={inView ? { y: 0 } : {}}
                 transition={{ duration: 0.75, delay: 0.07, ease: [0.22, 1, 0.36, 1] }}
-                className="display-lg text-[#FF5C1A]"
+                className="display-lg text-[#F59E0B]"
               >
                 moves business.
               </motion.h2>
@@ -97,7 +97,7 @@ export default function WhyChooseSection() {
               className="surface rounded-2xl p-6"
             >
               <div className="flex items-center justify-between mb-4">
-                <span className="label-tag text-[#FF5C1A]">Active Trade Corridors</span>
+                <span className="label-tag text-[#F59E0B]">Active Trade Corridors</span>
                 <span className="inline-flex items-center gap-1.5 font-body text-[11px] text-emerald-400">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
                   Operational
@@ -112,9 +112,9 @@ export default function WhyChooseSection() {
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
                       {c.mode.includes('Sea') || c.mode.includes('FCL') ? (
-                        <Ship size={14} className="text-[#FF5C1A] flex-shrink-0" />
+                        <Ship size={14} className="text-[#F59E0B] flex-shrink-0" />
                       ) : (
-                        <Plane size={14} className="text-[#FF5C1A] flex-shrink-0" />
+                        <Plane size={14} className="text-[#F59E0B] flex-shrink-0" />
                       )}
                       <span className="font-heading font-semibold text-white text-xs sm:text-sm truncate">
                         {c.route}
@@ -124,7 +124,7 @@ export default function WhyChooseSection() {
                       <span className="hidden sm:inline font-body text-[11px] text-white/45">
                         {c.mode}
                       </span>
-                      <span className="font-body text-[11px] text-[#FF8A50] bg-[#FF5C1A]/15 border border-[#FF5C1A]/25 rounded-full px-2.5 py-0.5">
+                      <span className="font-body text-[11px] text-[#FACC15] bg-[#F59E0B]/15 border border-[#F59E0B]/25 rounded-full px-2.5 py-0.5">
                         {c.eta}
                       </span>
                     </div>
@@ -158,10 +158,10 @@ export default function WhyChooseSection() {
                   className="surface rounded-2xl p-6 group hover:border-white/[0.18] transition-colors"
                 >
                   <div className="flex gap-4 items-start">
-                    <div className="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center bg-[#24222D] border border-white/[0.08] group-hover:bg-[#FF5C1A]/15 group-hover:border-[#FF5C1A]/30 transition-colors">
+                    <div className="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center bg-[#24222D] border border-white/[0.08] group-hover:bg-[#F59E0B]/15 group-hover:border-[#F59E0B]/30 transition-colors">
                       <Icon
                         size={17}
-                        className="text-white/70 group-hover:text-[#FF5C1A] transition-colors"
+                        className="text-white/70 group-hover:text-[#F59E0B] transition-colors"
                       />
                     </div>
                     <div>

@@ -98,19 +98,14 @@ export default function Navigation({ onSelectTrackTab, onOpenPortal }: Navigatio
             <button
               type="button"
               onClick={() => go('#home')}
-              className="flex items-center gap-2.5 flex-shrink-0"
+              className="flex items-center flex-shrink-0"
+              aria-label="MOG Dynamics Home"
             >
-              <div className="w-8 h-8 rounded-lg bg-[#FF5C1A] flex items-center justify-center">
-                <span className="font-heading font-black text-white text-sm leading-none">M</span>
-              </div>
-              <div className="text-left leading-none">
-                <div className="font-heading font-extrabold text-white text-sm tracking-tight">
-                  mog
-                </div>
-                <div className="font-heading font-bold text-[#FF5C1A] text-xs tracking-tight">
-                  dynamics
-                </div>
-              </div>
+              <img
+                src="/Images/logo.png"
+                alt="MOG Dynamics"
+                className="h-9 sm:h-10 w-auto brightness-0 invert"
+              />
             </button>
 
             {/* Desktop nav */}
@@ -138,7 +133,7 @@ export default function Navigation({ onSelectTrackTab, onOpenPortal }: Navigatio
                         <ChevronDown
                           size={12}
                           className={`transition-transform duration-200 ${
-                            dropdown === link.label ? 'rotate-180 text-[#FF5C1A]' : ''
+                            dropdown === link.label ? 'rotate-180 text-[#F59E0B]' : ''
                           }`}
                         />
                       )}
@@ -162,7 +157,7 @@ export default function Navigation({ onSelectTrackTab, onOpenPortal }: Navigatio
                                 className="flex items-center justify-between w-full text-left px-3 py-2.5 rounded-xl font-body text-xs text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors"
                               >
                                 <span>{s.label}</span>
-                                <ArrowRight size={11} className="text-[#FF5C1A]" />
+                                <ArrowRight size={11} className="text-[#F59E0B]" />
                               </button>
                             ))}
                           </div>
@@ -226,9 +221,11 @@ export default function Navigation({ onSelectTrackTab, onOpenPortal }: Navigatio
               className="absolute right-0 top-0 h-full w-80 max-w-[85vw] bg-[#16151D] border-l border-white/[0.08] flex flex-col pt-6 pb-8 px-6"
             >
               <div className="flex items-center justify-between pb-5 mb-4 border-b border-white/[0.08]">
-                <span className="font-heading font-bold text-white text-sm">
-                  MOG<span className="text-[#FF5C1A]"> DYNAMICS</span>
-                </span>
+                <img
+                  src="/Images/logo.png"
+                  alt="MOG Dynamics"
+                  className="h-8 w-auto brightness-0 invert"
+                />
                 <button
                   type="button"
                   aria-label="Close navigation menu"
@@ -256,7 +253,7 @@ export default function Navigation({ onSelectTrackTab, onOpenPortal }: Navigatio
                             type="button"
                             key={s.label}
                             onClick={() => go(link.href, s.tab)}
-                            className="text-left py-1.5 px-3 font-body text-xs text-white/50 hover:text-[#FF5C1A] transition-colors rounded-lg"
+                            className="text-left py-1.5 px-3 font-body text-xs text-white/50 hover:text-[#F59E0B] transition-colors rounded-lg"
                           >
                             {s.label}
                           </button>

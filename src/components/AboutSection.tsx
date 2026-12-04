@@ -44,7 +44,7 @@ export default function AboutSection() {
           transition={{ duration: 0.45 }}
           className="section-label"
         >
-          <span className="label-tag text-[#FF5C1A]">About Us</span>
+          <span className="label-tag text-[#F59E0B]">About Us</span>
         </motion.div>
 
         <div className="overflow-hidden mb-1">
@@ -62,7 +62,7 @@ export default function AboutSection() {
             initial={{ y: 72 }}
             animate={inView ? { y: 0 } : {}}
             transition={{ duration: 0.75, delay: 0.07, ease: [0.22, 1, 0.36, 1] }}
-            className="display-lg text-[#FF5C1A]"
+            className="display-lg text-[#F59E0B]"
           >
             We move possibilities.
           </motion.h2>
@@ -107,14 +107,14 @@ export default function AboutSection() {
           >
             <div className="surface rounded-2xl p-6 sm:p-7">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-5">
-                <span className="label-tag text-[#FF5C1A]">Leadership</span>
+                <span className="label-tag text-[#F59E0B]">Leadership</span>
                 <span className="font-body text-[11px] text-white/55 px-3 py-1 rounded-full bg-[#24222D] border border-white/[0.08]">
                   Ikeja, Lagos HQ
                 </span>
               </div>
               <div className="flex items-center gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-[#FF5C1A]/15 border border-[#FF5C1A]/30 flex items-center justify-center flex-shrink-0">
-                  <span className="font-heading font-black text-2xl text-[#FF5C1A]">A</span>
+                <div className="w-14 h-14 rounded-2xl bg-[#F59E0B]/15 border border-[#F59E0B]/30 flex items-center justify-center flex-shrink-0">
+                  <span className="font-heading font-black text-2xl text-[#F59E0B]">A</span>
                 </div>
                 <div>
                   <div className="font-heading font-bold text-lg sm:text-xl text-white leading-tight">
@@ -133,8 +133,8 @@ export default function AboutSection() {
                   key={title}
                   className="surface rounded-2xl p-5 hover:border-white/[0.18] transition-colors group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#24222D] border border-white/[0.08] group-hover:bg-[#FF5C1A]/15 group-hover:border-[#FF5C1A]/30 flex items-center justify-center mb-4 transition-colors">
-                    <Icon size={17} className="text-[#FF5C1A]" />
+                  <div className="w-10 h-10 rounded-xl bg-[#24222D] border border-white/[0.08] group-hover:bg-[#F59E0B]/15 group-hover:border-[#F59E0B]/30 flex items-center justify-center mb-4 transition-colors">
+                    <Icon size={17} className="text-[#F59E0B]" />
                   </div>
                   <div className="font-heading font-semibold text-white text-base mb-1.5">
                     {title}

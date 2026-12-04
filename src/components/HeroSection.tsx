@@ -77,7 +77,7 @@ function LeftLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }) 
 
             {/* Route Header: LOS -> LHR */}
             <rect x="20" y="32" width="32" height="16" rx="4" fill="#FF5C1A" />
-            <text x="36" y="43" textAnchor="middle" fill="#FFFFFF" fontFamily="sans-serif" fontWeight="800" fontSize="8.5">
+            <text x="36" y="43" textAnchor="middle" fill="#121117" fontFamily="sans-serif" fontWeight="800" fontSize="8.5">
               LOS
             </text>
             <motion.path

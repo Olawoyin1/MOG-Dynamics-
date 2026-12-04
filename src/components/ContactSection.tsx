@@ -47,12 +47,12 @@ function Field({
   rows?: number
 }) {
   const cls =
-    'w-full bg-[#121117] border border-white/[0.09] rounded-xl px-4 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#FF5C1A] transition-colors'
+    'w-full bg-[#121117] border border-white/[0.09] rounded-xl px-4 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B] transition-colors'
   return (
     <div>
       <label className="font-body text-white/60 text-xs mb-1.5 block">
         {label}
-        {req && <span className="text-[#FF5C1A] ml-1">*</span>}
+        {req && <span className="text-[#F59E0B] ml-1">*</span>}
       </label>
       {rows ? (
         <textarea
@@ -91,7 +91,7 @@ export default function ContactSection() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           className="section-label"
         >
-          <span className="label-tag text-[#FF5C1A]">Contact</span>
+          <span className="label-tag text-[#F59E0B]">Contact</span>
         </motion.div>
 
         <div className="grid lg:grid-cols-12 gap-6 items-end mb-12">
@@ -108,7 +108,7 @@ export default function ContactSection() {
               initial={{ y: 64 }}
               animate={inView ? { y: 0 } : {}}
               transition={{ duration: 0.75, delay: 0.07, ease: [0.22, 1, 0.36, 1] }}
-              className="display-lg text-[#FF5C1A]"
+              className="display-lg text-[#F59E0B]"
             >
               cargo together.
             </motion.h2>
@@ -136,7 +136,7 @@ export default function ContactSection() {
               const inner = (
                 <div className="flex gap-3.5 items-start">
                   <div className="w-9 h-9 rounded-xl flex-shrink-0 flex items-center justify-center bg-[#24222D] border border-white/[0.08]">
-                    <Icon size={15} className="text-[#FF5C1A]" />
+                    <Icon size={15} className="text-[#F59E0B]" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="label-tag text-white/40 mb-0.5">{label}</div>
@@ -147,7 +147,7 @@ export default function ContactSection() {
                   {href && (
                     <ArrowUpRight
                       size={14}
-                      className="text-white/35 group-hover:text-[#FF5C1A] transition-colors flex-shrink-0 mt-1"
+                      className="text-white/35 group-hover:text-[#F59E0B] transition-colors flex-shrink-0 mt-1"
                     />
                   )}
                 </div>
@@ -174,13 +174,13 @@ export default function ContactSection() {
               href="https://maps.google.com/?q=4+Kolawole+Odunsi+Ikeja+Lagos+Nigeria"
               target="_blank"
               rel="noreferrer"
-              className="group surface rounded-2xl overflow-hidden flex-1 min-h-[168px] relative flex flex-col items-center justify-center p-5 hover:border-[#FF5C1A]/50 transition-colors"
+              className="group surface rounded-2xl overflow-hidden flex-1 min-h-[168px] relative flex flex-col items-center justify-center p-5 hover:border-[#F59E0B]/50 transition-colors"
             >
               <div className="flex flex-col items-center text-center gap-2">
                 <div className="relative">
-                  <span className="absolute inset-0 rounded-full bg-[#FF5C1A]/35 animate-ping" />
-                  <div className="relative w-10 h-10 rounded-full bg-[#FF5C1A] flex items-center justify-center">
-                    <MapPin size={17} className="text-white" />
+                  <span className="absolute inset-0 rounded-full bg-[#F59E0B]/35 animate-ping" />
+                  <div className="relative w-10 h-10 rounded-full bg-[#F59E0B] flex items-center justify-center">
+                    <MapPin size={17} className="text-[#121117]" />
                   </div>
                 </div>
                 <div>
@@ -191,7 +191,7 @@ export default function ContactSection() {
                     Ikeja, Lagos · 6.6018° N, 3.3515° E
                   </div>
                 </div>
-                <span className="label-tag text-[#FF8A50] opacity-85 group-hover:opacity-100 inline-flex items-center gap-1 mt-1">
+                <span className="label-tag text-[#FACC15] opacity-85 group-hover:opacity-100 inline-flex items-center gap-1 mt-1">
                   Open in Maps <ArrowUpRight size={11} />
                 </span>
               </div>
@@ -210,9 +210,9 @@ export default function ContactSection() {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   transition={{ type: 'spring', stiffness: 200 }}
-                  className="w-14 h-14 rounded-full bg-[#FF5C1A]/15 border border-[#FF5C1A]/30 flex items-center justify-center mb-5"
+                  className="w-14 h-14 rounded-full bg-[#F59E0B]/15 border border-[#F59E0B]/30 flex items-center justify-center mb-5"
                 >
-                  <CheckCircle2 size={28} className="text-[#FF5C1A]" />
+                  <CheckCircle2 size={28} className="text-[#F59E0B]" />
                 </motion.div>
                 <h3 className="font-heading font-bold text-2xl text-white mb-2">Message Sent</h3>
                 <p className="font-body text-white/55 leading-relaxed mb-6 text-sm max-w-sm">

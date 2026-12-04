@@ -1,7 +1,6 @@
-import { useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import {
   motion,
-  AnimatePresence,
   useScroll,
   useTransform,
   useMotionValueEvent,
@@ -109,7 +108,7 @@ function SemiTruckGroup({
   reduceMotion,
   bodyColor = '#F1F5F9',
   cabColor = '#E2E8F0',
-  stripeColor = '#FF5C1A',
+  stripeColor = '#F59E0B',
   fast = false,
 }: {
   reduceMotion: boolean
@@ -147,19 +146,16 @@ function SemiTruckGroup({
         <line key={x} x1={x} y1="12" x2={x} y2="46" stroke="#CBD5E1" strokeWidth="1.2" />
       ))}
       <rect x="8" y="34" width="102" height="6.5" fill={stripeColor} />
-      <rect x="16" y="18" width="32" height="11" rx="2" fill="#1E293B" />
-      <text
-        x="32"
-        y="26"
-        textAnchor="middle"
-        fill="#FFFFFF"
-        fontFamily="sans-serif"
-        fontWeight="900"
-        fontSize="7"
-        letterSpacing="0.8"
-      >
-        MOG
-      </text>
+      {/* Branded logo decal panel on trailer */}
+      <rect x="15" y="12.5" width="56" height="21" rx="2.5" fill={bodyColor} />
+      <image
+        href="/Images/logo.png"
+        x="18"
+        y="13"
+        width="50"
+        height="20"
+        preserveAspectRatio="xMidYMid meet"
+      />
       <rect x="6" y="41" width="3" height="6" rx="1" fill="#EF4444" />
 
       {/* Aerodynamic Tractor Cab */}
@@ -212,7 +208,7 @@ function RealisticSemiTruck({
   className = 'w-28 h-12',
   bodyColor = '#F1F5F9',
   cabColor = '#E2E8F0',
-  stripeColor = '#FF5C1A',
+  stripeColor = '#F59E0B',
   fast = false,
 }: {
   reduceMotion: boolean
@@ -262,7 +258,7 @@ function StageScene({
             y1="166"
             x2="344"
             y2="166"
-            stroke="#FF5C1A"
+            stroke="#F59E0B"
             strokeWidth="2.5"
             strokeDasharray="10 14"
             strokeLinecap="round"
@@ -276,7 +272,7 @@ function StageScene({
             transition={{ duration: 4.4, repeat: Infinity, ease: 'easeInOut' }}
           >
             <rect x="174" y="96" width="76" height="62" rx="10" fill="#FDE68A" />
-            <rect x="204" y="96" width="16" height="22" fill="#FF5C1A" />
+            <rect x="204" y="96" width="16" height="22" fill="#F59E0B" />
             <rect x="186" y="130" width="34" height="16" rx="3" fill="#FFFFFF" />
             <rect x="190" y="134" width="20" height="3" rx="1.5" fill="#374151" />
             <rect x="190" y="140" width="14" height="2.5" rx="1.25" fill="#9CA3AF" />
@@ -296,7 +292,7 @@ function StageScene({
             width="60"
             height="3.5"
             rx="1.75"
-            fill="#FF5C1A"
+            fill="#F59E0B"
             animate={reduceMotion ? undefined : { y: [0, 42, 0] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
           />
@@ -325,7 +321,7 @@ function StageScene({
             y1="156"
             x2="352"
             y2="156"
-            stroke="#FF5C1A"
+            stroke="#F59E0B"
             strokeWidth="3"
             strokeDasharray="18 16"
             strokeLinecap="round"
@@ -350,7 +346,7 @@ function StageScene({
             y1="98"
             x2="52"
             y2="98"
-            stroke="#FF5C1A"
+            stroke="#F59E0B"
             strokeWidth="3"
             strokeLinecap="round"
             animate={reduceMotion ? undefined : { x: [0, -16, 0], opacity: [0.95, 0.3, 0.95] }}
@@ -386,7 +382,7 @@ function StageScene({
             cy="100"
             rx="124"
             ry="38"
-            stroke="#FF5C1A"
+            stroke="#F59E0B"
             strokeOpacity="0.45"
             strokeWidth="2"
             strokeDasharray="6 6"
@@ -401,12 +397,12 @@ function StageScene({
           <line x1="146" y1="128" x2="234" y2="128" stroke="#1E3A8A" strokeWidth="2" />
 
           {/* Pulsing Lagos Origin + Global Destination Pins */}
-          <circle cx="176" cy="104" r="6" fill="#FF5C1A" stroke="#FFFFFF" strokeWidth="2" />
+          <circle cx="176" cy="104" r="6" fill="#F59E0B" stroke="#FFFFFF" strokeWidth="2" />
           <motion.circle
             cx="176"
             cy="104"
             r="6"
-            stroke="#FF5C1A"
+            stroke="#F59E0B"
             strokeWidth="2"
             fill="none"
             animate={reduceMotion ? undefined : { r: [6, 20], opacity: [0.9, 0] }}
@@ -421,7 +417,7 @@ function StageScene({
             transition={{ duration: 6.5, repeat: Infinity, ease: 'linear' }}
             style={{ originX: '190px', originY: '100px' }}
           >
-            <circle cx="190" cy="22" r="7" fill="#FF5C1A" />
+            <circle cx="190" cy="22" r="7" fill="#F59E0B" />
             <circle cx="190" cy="22" r="3" fill="#FFFFFF" />
           </motion.g>
 
@@ -453,7 +449,7 @@ function StageScene({
           {/* Dashed sky corridor */}
           <motion.path
             d="M32 154 Q146 116 266 84"
-            stroke="#FF5C1A"
+            stroke="#F59E0B"
             strokeWidth="3"
             strokeDasharray="8 8"
             strokeLinecap="round"
@@ -473,7 +469,7 @@ function StageScene({
               style={{ originX: '40px', originY: '24px' }}
             >
               <rect x="6" y="18" width="76" height="18" rx="9" fill="#E5E7EB" />
-              <path d="M10 18 L2 2 L18 2 L24 18 Z" fill="#FF5C1A" />
+              <path d="M10 18 L2 2 L18 2 L24 18 Z" fill="#F59E0B" />
               <path d="M34 26 L56 46 L68 46 L52 26 Z" fill="#93C5FD" />
               <path d="M36 18 L52 4 L62 4 L48 18 Z" fill="#CBD5E1" />
               <path d="M70 21 C76 21, 80 24, 80 27 L70 27 Z" fill="#1F2937" />
@@ -484,7 +480,7 @@ function StageScene({
                 cx="62"
                 cy="44"
                 r="2.5"
-                fill="#FF5C1A"
+                fill="#F59E0B"
                 animate={reduceMotion ? undefined : { opacity: [0.2, 1, 0.2] }}
                 transition={{ duration: 1, repeat: Infinity, ease: 'easeInOut' }}
               />
@@ -492,7 +488,7 @@ function StageScene({
           </g>
 
           {/* Route tags */}
-          <rect x="26" y="152" width="76" height="24" rx="12" fill="#24222D" stroke="#FF5C1A" strokeWidth="1.5" />
+          <rect x="26" y="152" width="76" height="24" rx="12" fill="#24222D" stroke="#F59E0B" strokeWidth="1.5" />
           <text x="64" y="167" textAnchor="middle" fill="#FFFFFF" fontFamily="sans-serif" fontWeight="800" fontSize="10">
             LOS → LHR
           </text>
@@ -522,7 +518,7 @@ function StageScene({
               <rect x="38" y="17" width="26" height="11" rx="2" fill="#86EFAC" />
               <rect x="64" y="8" width="11" height="20" rx="2" fill="#E5E7EB" />
               <path d="M0 30 H84 L74 45 H10 Z" fill="#2A2936" />
-              <rect x="12" y="33" width="60" height="3" rx="1.5" fill="#FF5C1A" />
+              <rect x="12" y="33" width="60" height="3" rx="1.5" fill="#F59E0B" />
             </motion.g>
           </g>
 
@@ -569,7 +565,7 @@ function StageScene({
               cx="18"
               cy="48"
               r="5"
-              stroke="#FF5C1A"
+              stroke="#F59E0B"
               strokeWidth="2"
               fill="none"
               animate={reduceMotion ? undefined : { r: [5, 18], opacity: [0.9, 0] }}
@@ -581,7 +577,7 @@ function StageScene({
             >
               <path
                 d="M18 0 C8 0 0 8 0 18 C0 31 18 46 18 46 C18 46 36 31 36 18 C36 8 28 0 18 0 Z"
-                fill="#FF5C1A"
+                fill="#F59E0B"
               />
               <circle cx="18" cy="18" r="7" fill="#FFFFFF" />
             </motion.g>
@@ -594,7 +590,7 @@ function StageScene({
             y1="156"
             x2="352"
             y2="156"
-            stroke="#FF5C1A"
+            stroke="#F59E0B"
             strokeWidth="3"
             strokeDasharray="18 14"
             strokeLinecap="round"
@@ -643,7 +639,7 @@ function StageScene({
                 reduceMotion={reduceMotion}
                 bodyColor="#86EFAC"
                 cabColor="#F4F4F6"
-                stripeColor="#FF5C1A"
+                stripeColor="#F59E0B"
                 fast
               />
             </motion.g>
@@ -653,39 +649,136 @@ function StageScene({
   }
 }
 
+interface StackingCardProps {
+  service: ServiceItem
+  index: number
+  cardTop: number
+  reduceMotion: boolean
+  onBook: (method: ShippingMethodId) => void
+}
+
+function StackingServiceCard({
+  service,
+  index,
+  cardTop,
+  reduceMotion,
+  onBook,
+}: StackingCardProps) {
+  const Icon = service.Icon
+
+  return (
+    <div
+      style={{
+        top: `${cardTop}px`,
+        zIndex: 10 + index,
+      }}
+      className="sticky rounded-3xl p-5 sm:p-8 lg:p-9 bg-[#1A1922] min-h-[390px] sm:min-h-[340px] lg:min-h-[350px] flex items-center"
+    >
+      <div className="w-full grid lg:grid-cols-12 gap-5 lg:gap-9 items-center">
+        {/* Left: Text & CTA */}
+        <div className="lg:col-span-6 order-2 lg:order-1">
+          <div className="flex flex-wrap items-center gap-2.5 mb-3.5">
+            <span className="inline-flex items-center gap-1.5 font-heading font-bold text-xs px-3 py-1 rounded-full bg-[#F59E0B] text-[#121117]">
+              <Icon size={13} />
+              {service.shortLabel}
+            </span>
+            <span className="font-body text-xs text-white/65 bg-[#262532] rounded-full px-3 py-1">
+              {service.tag}
+            </span>
+          </div>
+
+          <h3 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white mb-2.5 leading-tight">
+            {service.title}
+          </h3>
+
+          <p className="font-body text-white/60 text-sm sm:text-base leading-relaxed mb-4 max-w-xl">
+            {service.desc}
+          </p>
+
+          <div className="flex flex-wrap gap-2 mb-5">
+            {service.highlights.map(h => (
+              <span
+                key={h}
+                className="inline-flex items-center gap-1.5 font-body text-xs text-white/75 bg-[#262532] rounded-full px-3 py-1.5"
+              >
+                <CheckCircle2 size={12} className="text-[#F59E0B] flex-shrink-0" />
+                {h}
+              </span>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onBook(service.method)}
+            className="btn btn-primary px-6 py-3 text-sm font-semibold"
+          >
+            Book {service.title} <ArrowUpRight size={15} />
+          </button>
+        </div>
+
+        {/* Right: Large Animated Scene Stage */}
+        <div className="lg:col-span-6 order-1 lg:order-2">
+          <div className="w-full h-36 sm:h-48 lg:h-60 rounded-2xl bg-[#13121A] p-3 sm:p-5 flex items-center justify-center overflow-hidden">
+            <StageScene type={service.art} reduceMotion={reduceMotion} />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 interface ServicesSectionProps {
   onSelectMethod?: (method: ShippingMethodId) => void
 }
 
 export default function ServicesSection({ onSelectMethod }: ServicesSectionProps) {
-  const scrollTrackRef = useRef<HTMLElement>(null)
+  const headerRef = useRef<HTMLDivElement>(null)
+  const stackRef = useRef<HTMLDivElement>(null)
+  const markerRefs = useRef<(HTMLDivElement | null)[]>([])
   const reduceMotion = Boolean(useReducedMotion())
   const [activeIndex, setActiveIndex] = useState(0)
-  const [direction, setDirection] = useState(1)
+  const [cardTop, setCardTop] = useState(248)
+
+  useEffect(() => {
+    const el = headerRef.current
+    if (!el) return
+    const update = () => {
+      // Navbar height (80px) + sticky header height + 8px breathing room
+      setCardTop(80 + el.offsetHeight + 8)
+    }
+    update()
+    const obs = new ResizeObserver(update)
+    obs.observe(el)
+    window.addEventListener('resize', update, { passive: true })
+    return () => {
+      obs.disconnect()
+      window.removeEventListener('resize', update)
+    }
+  }, [])
 
   const { scrollYProgress } = useScroll({
-    target: scrollTrackRef,
-    offset: ['start start', 'end end'],
+    target: stackRef,
+    offset: ['start 260px', 'end 640px'],
   })
 
   const truckLeft = useTransform(scrollYProgress, [0, 1], ['8%', '92%'])
   const roadFillWidth = useTransform(scrollYProgress, [0, 1], ['8%', '92%'])
 
   useMotionValueEvent(scrollYProgress, 'change', latest => {
-    const next = Math.min(services.length - 1, Math.max(0, Math.floor(latest * services.length)))
+    const next = Math.min(
+      services.length - 1,
+      Math.max(0, Math.round(latest * (services.length - 1)))
+    )
     if (next !== activeIndex) {
-      setDirection(next > activeIndex ? 1 : -1)
       setActiveIndex(next)
     }
   })
 
   const jumpToStage = (idx: number) => {
-    const el = scrollTrackRef.current
-    if (!el) return
-    const totalScrollable = el.offsetHeight - window.innerHeight
-    const targetProgress = (idx + 0.35) / services.length
-    const targetTop = el.offsetTop + totalScrollable * Math.min(1, Math.max(0, targetProgress))
-    window.scrollTo({ top: targetTop, behavior: 'smooth' })
+    const marker = markerRefs.current[idx]
+    if (!marker) return
+    const targetY = marker.getBoundingClientRect().top + window.scrollY - cardTop
+    window.scrollTo({ top: targetY, behavior: 'smooth' })
   }
 
   const handleBookService = (method: ShippingMethodId) => {
@@ -693,38 +786,33 @@ export default function ServicesSection({ onSelectMethod }: ServicesSectionProps
     document.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth' })
   }
 
-  const active = services[activeIndex]
-  const ActiveIcon = active.Icon
-
   return (
     <section
       id="services"
-      ref={scrollTrackRef}
-      className="relative bg-[#121117] h-[420vh] overflow-x-clip"
+      className="relative bg-[#121117] py-16 md:py-24 overflow-x-clip"
     >
-      {/* Sticky full-screen stage: 1 card visible per screen as user scrolls */}
-      <div className="sticky top-0 min-h-[100dvh] lg:h-screen flex flex-col justify-center py-20 lg:py-24">
-        <div className="container-wide w-full">
-          {/* Header Row */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5 lg:mb-7">
+      <div className="container-wide w-full">
+        {/* Sticky Top Header + Connected Freight Highway Bar */}
+        <div ref={headerRef} className="sticky top-20 z-30 bg-[#121117] pt-2 pb-4 mb-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
             <div>
-              <div className="section-label mb-2">
-                <span className="label-tag text-[#FF5C1A]">What We Do</span>
+              <div className="section-label mb-1.5">
+                <span className="label-tag text-[#F59E0B]">What We Do</span>
               </div>
-              <h2 className="display-lg text-white">
-                Logistics <span className="text-[#FF5C1A]">without limits.</span>
+              <h2 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-white">
+                Logistics <span className="text-[#F59E0B]">without limits.</span>
               </h2>
             </div>
 
-            <div className="flex items-center gap-2.5 self-start md:self-auto">
+            <div className="flex items-center gap-2.5 self-start sm:self-auto">
               <button
                 type="button"
                 aria-label="Previous service"
                 disabled={activeIndex === 0}
                 onClick={() => jumpToStage(Math.max(0, activeIndex - 1))}
-                className="w-9 h-9 rounded-full bg-[#1F1E28] border border-white/[0.08] flex items-center justify-center text-white/75 hover:text-white hover:border-white/25 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                className="w-8 h-8 rounded-full bg-[#1F1E28] border border-white/[0.08] flex items-center justify-center text-white/75 hover:text-white hover:border-white/25 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               >
-                <ChevronLeft size={16} />
+                <ChevronLeft size={15} />
               </button>
               <div className="flex items-center gap-1.5 px-1">
                 {services.map((s, idx) => (
@@ -735,7 +823,7 @@ export default function ServicesSection({ onSelectMethod }: ServicesSectionProps
                     onClick={() => jumpToStage(idx)}
                     className={`h-1.5 rounded-full transition-all duration-200 ${
                       idx === activeIndex
-                        ? 'w-5 bg-[#FF5C1A]'
+                        ? 'w-5 bg-[#F59E0B]'
                         : 'w-1.5 bg-white/20 hover:bg-white/40'
                     }`}
                   />
@@ -746,23 +834,23 @@ export default function ServicesSection({ onSelectMethod }: ServicesSectionProps
                 aria-label="Next service"
                 disabled={activeIndex === services.length - 1}
                 onClick={() => jumpToStage(Math.min(services.length - 1, activeIndex + 1))}
-                className="w-9 h-9 rounded-full bg-[#1F1E28] border border-white/[0.08] flex items-center justify-center text-white/75 hover:text-white hover:border-white/25 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                className="w-8 h-8 rounded-full bg-[#1F1E28] border border-white/[0.08] flex items-center justify-center text-white/75 hover:text-white hover:border-white/25 disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
               >
-                <ChevronRight size={16} />
+                <ChevronRight size={15} />
               </button>
             </div>
           </div>
 
-          {/* Scroll-Connected Freight Highway Bar */}
-          <div className="surface rounded-2xl px-4 sm:px-6 pt-9 pb-4 mb-5 lg:mb-6 relative">
-            <div className="relative h-8 flex items-center">
-              <div className="absolute inset-x-0 h-4 rounded-full bg-[#121117] border border-white/[0.08]" />
+          {/* Highway Bar with Moving Semi-Truck */}
+          <div className="bg-[#1A1922] rounded-2xl px-4 sm:px-6 pt-8 pb-3 relative">
+            <div className="relative h-7 flex items-center">
+              <div className="absolute inset-x-0 h-3.5 rounded-full bg-[#121117] border border-white/[0.08]" />
               <div
                 className="absolute inset-x-4 h-px border-t border-dashed border-white/20"
                 aria-hidden="true"
               />
               <motion.div
-                className="absolute left-0 h-1.5 rounded-full bg-[#FF5C1A]"
+                className="absolute left-0 h-1.5 rounded-full bg-[#F59E0B]"
                 style={{ width: roadFillWidth }}
               />
 
@@ -784,10 +872,10 @@ export default function ServicesSection({ onSelectMethod }: ServicesSectionProps
                       <div
                         className={`w-7 h-7 rounded-full flex items-center justify-center border transition-colors ${
                           isCurrent
-                            ? 'bg-[#FF5C1A] border-white text-white'
+                            ? 'bg-[#F59E0B] border-white text-[#121117]'
                             : isDone
-                              ? 'bg-[#FF5C1A] border-[#FF5C1A] text-white'
-                              : 'bg-[#22202B] border-white/20 text-white/60 group-hover:border-[#FF5C1A] group-hover:text-white'
+                              ? 'bg-[#F59E0B] border-[#F59E0B] text-[#121117]'
+                              : 'bg-[#22202B] border-white/20 text-white/60 group-hover:border-[#F59E0B] group-hover:text-white'
                         }`}
                       >
                         <NodeIcon size={13} />
@@ -801,85 +889,41 @@ export default function ServicesSection({ onSelectMethod }: ServicesSectionProps
               <motion.div
                 aria-hidden="true"
                 style={{ left: truckLeft }}
-                className="absolute -top-8 -translate-x-1/2 z-20 pointer-events-none"
+                className="absolute -top-7 -translate-x-1/2 z-20 pointer-events-none"
               >
                 <RealisticSemiTruck
                   reduceMotion={reduceMotion}
-                  className="w-20 sm:w-24 h-9 sm:h-11"
+                  className="w-20 sm:w-24 h-9 sm:h-10"
                 />
               </motion.div>
             </div>
           </div>
+        </div>
 
-          {/* Single Active Card Spotlight (1 Card Per Screen) */}
-          <div className="relative">
-            <AnimatePresence mode="wait" custom={direction}>
-              <motion.div
-                key={active.id}
-                custom={direction}
-                initial={{ opacity: 0, x: direction > 0 ? 36 : -36 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: direction > 0 ? -36 : 36 }}
-                transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                className="bg-[#1A1922] rounded-3xl p-5 sm:p-8 lg:p-10"
-              >
-                <div className="grid lg:grid-cols-12 gap-6 lg:gap-10 items-center">
-                  {/* Left: Text & CTA */}
-                  <div className="lg:col-span-6 order-2 lg:order-1">
-                    <div className="flex flex-wrap items-center gap-2.5 mb-4">
-                      <span className="inline-flex items-center gap-1.5 font-heading font-bold text-xs px-3 py-1 rounded-full bg-[#FF5C1A] text-white">
-                        <ActiveIcon size={13} />
-                        {active.shortLabel}
-                      </span>
-                      <span className="font-body text-xs text-white/65 bg-[#24222D] border border-white/[0.08] rounded-full px-3 py-1">
-                        {active.tag}
-                      </span>
-                    </div>
-
-                    <h3 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white mb-3 leading-tight">
-                      {active.title}
-                    </h3>
-
-                    <p className="font-body text-white/60 text-sm sm:text-base leading-relaxed mb-5 max-w-xl">
-                      {active.desc}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2 mb-6">
-                      {active.highlights.map(h => (
-                        <span
-                          key={h}
-                          className="inline-flex items-center gap-1.5 font-body text-xs text-white/75 bg-[#22202B] border border-white/[0.07] rounded-full px-3 py-1.5"
-                        >
-                          <CheckCircle2 size={12} className="text-[#FF5C1A] flex-shrink-0" />
-                          {h}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => handleBookService(active.method)}
-                        className="btn btn-primary px-6 py-3 text-sm font-semibold"
-                      >
-                        Book {active.title} <ArrowUpRight size={15} />
-                      </button>
-                      <span className="font-body text-xs text-white/40 hidden sm:inline">
-                        Keep scrolling to explore next service
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Right: Large Animated Scene Stage */}
-                  <div className="lg:col-span-6 order-1 lg:order-2">
-                    <div className="w-full h-40 sm:h-52 lg:h-64 rounded-2xl bg-[#13121A] p-3 sm:p-5 flex items-center justify-center overflow-hidden">
-                      <StageScene type={active.art} reduceMotion={reduceMotion} />
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            </AnimatePresence>
-          </div>
+        {/* Sticky Stacking Deck: direct sticky children so the current card stays fixed while the next card scrolls up over it */}
+        <div ref={stackRef} className="relative flex flex-col pb-8">
+          {services.map((service, idx) => (
+            <Fragment key={service.id}>
+              {/* Non-sticky flow marker for exact jump-to-card scrolling */}
+              <div
+                ref={el => {
+                  markerRefs.current[idx] = el
+                }}
+                aria-hidden="true"
+                className="h-0"
+              />
+              <StackingServiceCard
+                service={service}
+                index={idx}
+                cardTop={cardTop}
+                reduceMotion={reduceMotion}
+                onBook={handleBookService}
+              />
+              {idx < services.length - 1 && (
+                <div className="h-[42vh]" aria-hidden="true" />
+              )}
+            </Fragment>
+          ))}
         </div>
       </div>
     </section>

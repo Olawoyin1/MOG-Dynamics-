@@ -44,13 +44,12 @@ export default function Footer() {
         <div className="container-wide pt-16 pb-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-white/[0.08]">
             <div className="lg:col-span-5">
-              <div className="flex items-center gap-2.5 mb-5">
-                <div className="w-8 h-8 rounded-lg bg-[#FF5C1A] flex items-center justify-center">
-                  <span className="font-heading font-black text-white text-sm">M</span>
-                </div>
-                <span className="font-heading font-bold text-white text-sm">
-                  MOG<span className="text-[#FF5C1A]"> DYNAMICS</span>
-                </span>
+              <div className="mb-5">
+                <img
+                  src="/Images/logo.png"
+                  alt="MOG Dynamics"
+                  className="h-10 w-auto brightness-0 invert"
+                />
               </div>
 
               <p className="font-body text-white/50 text-sm leading-relaxed mb-6 max-w-sm">
@@ -64,21 +63,21 @@ export default function Footer() {
                   rel="noreferrer"
                   className="flex items-start gap-2.5 font-body text-white/50 hover:text-white text-sm transition-colors"
                 >
-                  <MapPin size={14} className="text-[#FF5C1A] flex-shrink-0 mt-0.5" />
+                  <MapPin size={14} className="text-[#F59E0B] flex-shrink-0 mt-0.5" />
                   <span>4, Kolawole Odunsi, Off Unity Road, Ikeja, Lagos, Nigeria</span>
                 </a>
                 <a
                   href="tel:+2348039157772"
                   className="flex items-center gap-2.5 font-body text-white/50 hover:text-white text-sm transition-colors"
                 >
-                  <Phone size={14} className="text-[#FF5C1A] flex-shrink-0" />
+                  <Phone size={14} className="text-[#F59E0B] flex-shrink-0" />
                   <span>+234 803 915 7772</span>
                 </a>
                 <a
                   href="mailto:info@mogdynamics.com"
                   className="flex items-center gap-2.5 font-body text-white/50 hover:text-white text-sm transition-colors"
                 >
-                  <Mail size={14} className="text-[#FF5C1A] flex-shrink-0" />
+                  <Mail size={14} className="text-[#F59E0B] flex-shrink-0" />
                   <span>info@mogdynamics.com</span>
                 </a>
               </div>
@@ -101,7 +100,7 @@ export default function Footer() {
                           <span>{link.label}</span>
                           <ArrowUpRight
                             size={11}
-                            className="opacity-0 group-hover:opacity-100 text-[#FF5C1A] transition-opacity"
+                            className="opacity-0 group-hover:opacity-100 text-[#F59E0B] transition-opacity"
                           />
                         </button>
                       </li>

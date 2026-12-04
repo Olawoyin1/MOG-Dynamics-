@@ -71,8 +71,8 @@ export default function HomePage() {
             >
               <div className="flex items-center justify-between mb-6">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-[#FF5C1A]/15 border border-[#FF5C1A]/30 flex items-center justify-center">
-                    <Lock size={14} className="text-[#FF5C1A]" />
+                  <div className="w-8 h-8 rounded-lg bg-[#F59E0B]/15 border border-[#F59E0B]/30 flex items-center justify-center">
+                    <Lock size={14} className="text-[#F59E0B]" />
                   </div>
                   <span className="font-heading font-bold text-white text-base">
                     MOG Client Portal
@@ -90,8 +90,8 @@ export default function HomePage() {
 
               {portalSent ? (
                 <div className="text-center py-4">
-                  <div className="w-12 h-12 rounded-full bg-[#FF5C1A]/15 border border-[#FF5C1A]/30 flex items-center justify-center mx-auto mb-4">
-                    <CheckCircle2 size={24} className="text-[#FF5C1A]" />
+                  <div className="w-12 h-12 rounded-full bg-[#F59E0B]/15 border border-[#F59E0B]/30 flex items-center justify-center mx-auto mb-4">
+                    <CheckCircle2 size={24} className="text-[#F59E0B]" />
                   </div>
                   <h3 className="font-heading font-bold text-lg text-white mb-2">
                     Magic Access Link Requested
@@ -123,7 +123,7 @@ export default function HomePage() {
                   </p>
                   <div>
                     <label className="font-body text-white/60 text-xs mb-1.5 block">
-                      Work Email <span className="text-[#FF5C1A]">*</span>
+                      Work Email <span className="text-[#F59E0B]">*</span>
                     </label>
                     <input
                       type="email"
@@ -131,7 +131,7 @@ export default function HomePage() {
                       value={portalEmail}
                       onChange={e => setPortalEmail(e.target.value)}
                       placeholder="you@company.com"
-                      className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-4 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#FF5C1A]"
+                      className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-4 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B]"
                     />
                   </div>
                   <button type="submit" className="btn btn-primary w-full text-sm py-3">
@@ -144,7 +144,7 @@ export default function HomePage() {
                         setPortalOpen(false)
                         document.querySelector('#booking')?.scrollIntoView({ behavior: 'smooth' })
                       }}
-                      className="font-body text-xs text-white/50 hover:text-[#FF8A50] transition-colors"
+                      className="font-body text-xs text-white/50 hover:text-[#FACC15] transition-colors"
                     >
                       New customer? Book a shipment to open an account →
                     </button>

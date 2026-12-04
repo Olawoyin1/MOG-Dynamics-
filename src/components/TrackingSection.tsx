@@ -141,13 +141,13 @@ export default function TrackingSection({ selectedTab, onTabChange }: TrackingSe
     <section id="tracking" className="bg-[#16151D] section-gap overflow-hidden">
       <div className="container-wide">
         <div className="section-label">
-          <span className="label-tag text-[#FF5C1A]">Shipment Tracking</span>
+          <span className="label-tag text-[#F59E0B]">Shipment Tracking</span>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-6 items-end mb-12">
           <div className="lg:col-span-7">
             <h2 className="display-lg text-white">Your shipment,</h2>
-            <h2 className="display-lg text-[#FF5C1A]">always in reach.</h2>
+            <h2 className="display-lg text-[#F59E0B]">always in reach.</h2>
           </div>
           <div className="lg:col-span-5">
             <p className="font-body text-white/50 text-sm sm:text-base leading-relaxed">
@@ -166,7 +166,7 @@ export default function TrackingSection({ selectedTab, onTabChange }: TrackingSe
                   onClick={() => switchTab(t)}
                   className={`py-2 rounded-full label-tag transition-colors duration-200 capitalize ${
                     tab === t
-                      ? 'bg-[#FF5C1A] text-white'
+                      ? 'bg-[#F59E0B] text-[#121117]'
                       : 'text-white/50 hover:text-white'
                   }`}
                 >
@@ -184,7 +184,7 @@ export default function TrackingSection({ selectedTab, onTabChange }: TrackingSe
                 onChange={e => setInput(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && runLookup(input)}
                 placeholder={`e.g. ${sampleByTab[tab]}`}
-                className="flex-1 min-w-0 bg-[#121117] border border-white/[0.09] rounded-full px-5 py-3 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#FF5C1A] transition-colors"
+                className="flex-1 min-w-0 bg-[#121117] border border-white/[0.09] rounded-full px-5 py-3 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B] transition-colors"
               />
               <button
                 type="button"
@@ -233,7 +233,7 @@ export default function TrackingSection({ selectedTab, onTabChange }: TrackingSe
                     }}
                     className={`font-body text-xs px-3.5 py-1.5 rounded-full border transition-colors ${
                       tracked === code && result
-                        ? 'bg-[#FF5C1A]/15 border-[#FF5C1A]/45 text-[#FF8A50]'
+                        ? 'bg-[#F59E0B]/15 border-[#F59E0B]/45 text-[#FACC15]'
                         : 'bg-[#22202B] border-white/[0.08] text-white/65 hover:text-white hover:border-white/25'
                     }`}
                   >
@@ -277,7 +277,7 @@ export default function TrackingSection({ selectedTab, onTabChange }: TrackingSe
                   <motion.div
                     animate={{ rotate: 360 }}
                     transition={{ duration: 0.8, repeat: Infinity, ease: 'linear' }}
-                    className="w-8 h-8 border-2 border-[#FF5C1A]/20 border-t-[#FF5C1A] rounded-full"
+                    className="w-8 h-8 border-2 border-[#F59E0B]/20 border-t-[#F59E0B] rounded-full"
                   />
                   <p className="font-body text-white/50 text-sm">Querying carrier telemetry…</p>
                 </motion.div>
@@ -309,8 +309,8 @@ export default function TrackingSection({ selectedTab, onTabChange }: TrackingSe
                           </button>
                         </div>
                       </div>
-                      <span className="inline-flex items-center gap-2 font-body text-xs font-medium px-3.5 py-1.5 rounded-full bg-[#FF5C1A]/15 text-[#FF7A45] border border-[#FF5C1A]/30">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#FF5C1A] animate-pulse" />
+                      <span className="inline-flex items-center gap-2 font-body text-xs font-medium px-3.5 py-1.5 rounded-full bg-[#F59E0B]/15 text-[#FBBF24] border border-[#F59E0B]/30">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B] animate-pulse" />
                         {result.status}
                       </span>
                     </div>
@@ -325,12 +325,12 @@ export default function TrackingSection({ selectedTab, onTabChange }: TrackingSe
                           initial={{ width: 0 }}
                           animate={{ width: `${result.progress}%` }}
                           transition={{ duration: 0.7, ease: 'easeOut' }}
-                          className="h-full bg-[#FF5C1A] rounded-full"
+                          className="h-full bg-[#F59E0B] rounded-full"
                         />
                       </div>
                       <div className="flex items-center justify-between mt-2 text-[11px] text-white/45">
                         <span className="inline-flex items-center gap-1">
-                          {result.tab === 'local' ? <Truck size={11} className="text-[#FF5C1A]" /> : <Plane size={11} className="text-[#FF5C1A]" />}
+                          {result.tab === 'local' ? <Truck size={11} className="text-[#F59E0B]" /> : <Plane size={11} className="text-[#F59E0B]" />}
                           {result.service}
                         </span>
                         <span>Est. Arrival: {result.eta}</span>
@@ -370,25 +370,25 @@ export default function TrackingSection({ selectedTab, onTabChange }: TrackingSe
                               <div
                                 className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${
                                   ev.done
-                                    ? 'bg-[#FF5C1A]'
+                                    ? 'bg-[#F59E0B]'
                                     : isNext
-                                      ? 'bg-[#FF5C1A]/20 border border-[#FF5C1A]'
+                                      ? 'bg-[#F59E0B]/20 border border-[#F59E0B]'
                                       : 'bg-[#24222D] border border-white/10'
                                 }`}
                               >
                                 {ev.done ? (
-                                  <CheckCircle2 size={12} className="text-white" />
+                                  <CheckCircle2 size={12} className="text-[#121117]" />
                                 ) : (
                                   <Clock
                                     size={11}
-                                    className={isNext ? 'text-[#FF5C1A]' : 'text-white/35'}
+                                    className={isNext ? 'text-[#F59E0B]' : 'text-white/35'}
                                   />
                                 )}
                               </div>
                               {i < result.events.length - 1 && (
                                 <div
                                   className={`w-px flex-1 my-1 ${
-                                    ev.done ? 'bg-[#FF5C1A]/40' : 'bg-white/[0.08]'
+                                    ev.done ? 'bg-[#F59E0B]/40' : 'bg-white/[0.08]'
                                   }`}
                                   style={{ minHeight: 20 }}
                                 />
@@ -400,7 +400,7 @@ export default function TrackingSection({ selectedTab, onTabChange }: TrackingSe
                                   ev.done
                                     ? 'text-white'
                                     : isNext
-                                      ? 'text-[#FF8A50]'
+                                      ? 'text-[#FACC15]'
                                       : 'text-white/40'
                                 }`}
                               >

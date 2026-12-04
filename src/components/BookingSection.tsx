@@ -49,14 +49,14 @@ function Field({
     <div>
       <label className="font-body text-white/60 text-xs mb-1.5 block">
         {label}
-        {req && <span className="text-[#FF5C1A] ml-1">*</span>}
+        {req && <span className="text-[#F59E0B] ml-1">*</span>}
       </label>
       <input
         type={type}
         placeholder={placeholder}
         value={value}
         onChange={e => onChange(e.target.value)}
-        className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-4 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#FF5C1A] transition-colors"
+        className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-4 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B] transition-colors"
       />
     </div>
   )
@@ -148,14 +148,14 @@ export default function BookingSection({ preselectedMethod }: BookingSectionProp
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: 'spring', stiffness: 220 }}
-              className="w-16 h-16 rounded-full bg-[#FF5C1A]/15 border border-[#FF5C1A]/30 flex items-center justify-center mx-auto mb-6"
+              className="w-16 h-16 rounded-full bg-[#F59E0B]/15 border border-[#F59E0B]/30 flex items-center justify-center mx-auto mb-6"
             >
-              <CheckCircle2 size={32} className="text-[#FF5C1A]" />
+              <CheckCircle2 size={32} className="text-[#F59E0B]" />
             </motion.div>
             <h2 className="display-md text-white mb-3">Booking Received</h2>
             <p className="font-body text-white/60 text-sm sm:text-base leading-relaxed mb-7">
               Thank you, <strong className="text-white">{sender.name || 'valued customer'}</strong>. Our logistics desk will reach out within 24 hours to confirm pickup and final quote for your{' '}
-              <span className="text-[#FF8A50]">{selectedMethodObj?.label}</span> shipment.
+              <span className="text-[#FACC15]">{selectedMethodObj?.label}</span> shipment.
             </p>
             <button type="button" className="btn btn-primary" onClick={resetForm}>
               Book Another Shipment
@@ -170,13 +170,13 @@ export default function BookingSection({ preselectedMethod }: BookingSectionProp
     <section id="booking" className="bg-[#121117] section-gap overflow-hidden">
       <div className="container-wide">
         <div className="section-label">
-          <span className="label-tag text-[#FF5C1A]">Cargo Booking</span>
+          <span className="label-tag text-[#F59E0B]">Cargo Booking</span>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-6 items-end mb-12">
           <div className="lg:col-span-7">
             <h2 className="display-lg text-white">Book your shipment</h2>
-            <h2 className="display-lg text-[#FF5C1A]">in minutes.</h2>
+            <h2 className="display-lg text-[#F59E0B]">in minutes.</h2>
           </div>
           <div className="lg:col-span-5">
             <p className="font-body text-white/50 text-sm sm:text-base leading-relaxed">
@@ -207,7 +207,7 @@ export default function BookingSection({ preselectedMethod }: BookingSectionProp
                       }}
                       className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left transition-colors ${
                         active
-                          ? 'bg-[#FF5C1A]/[0.12] border border-[#FF5C1A]/30'
+                          ? 'bg-[#F59E0B]/[0.12] border border-[#F59E0B]/30'
                           : clickable
                             ? 'hover:bg-white/[0.04]'
                             : 'opacity-60 cursor-not-allowed'
@@ -216,9 +216,9 @@ export default function BookingSection({ preselectedMethod }: BookingSectionProp
                       <div
                         className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs flex-shrink-0 font-heading font-bold transition-all ${
                           passed
-                            ? 'bg-[#FF5C1A] text-white'
+                            ? 'bg-[#F59E0B] text-[#121117]'
                             : active
-                              ? 'bg-[#FF5C1A]/20 text-[#FF5C1A] border border-[#FF5C1A]/35'
+                              ? 'bg-[#F59E0B]/20 text-[#F59E0B] border border-[#F59E0B]/35'
                               : 'bg-[#24222D] text-white/40'
                         }`}
                       >
@@ -238,7 +238,7 @@ export default function BookingSection({ preselectedMethod }: BookingSectionProp
 
               <div className="h-1 bg-white/[0.08] rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full bg-[#FF5C1A] rounded-full"
+                  className="h-full bg-[#F59E0B] rounded-full"
                   animate={{ width: `${(step / 4) * 100}%` }}
                   transition={{ duration: 0.35 }}
                 />
@@ -259,7 +259,7 @@ export default function BookingSection({ preselectedMethod }: BookingSectionProp
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="font-body text-white/50 text-xs">Est. Transit</span>
-                  <span className="font-body text-[#FF8A50] text-xs">
+                  <span className="font-body text-[#FACC15] text-xs">
                     {selectedMethodObj?.eta}
                   </span>
                 </div>
@@ -405,7 +405,7 @@ export default function BookingSection({ preselectedMethod }: BookingSectionProp
                           onClick={() => setCargo({ ...cargo, type: t })}
                           className={`font-body text-xs px-3.5 py-1.5 rounded-full border transition-colors ${
                             cargo.type === t
-                              ? 'bg-[#FF5C1A] border-[#FF5C1A] text-white'
+                              ? 'bg-[#F59E0B] border-[#F59E0B] text-[#121117] font-medium'
                               : 'border-white/[0.1] bg-[#22202B] text-white/60 hover:text-white hover:border-white/25'
                           }`}
                         >
@@ -461,16 +461,16 @@ export default function BookingSection({ preselectedMethod }: BookingSectionProp
                             onClick={() => setCargo({ ...cargo, method: m.id })}
                             className={`flex flex-col justify-between p-4 rounded-xl border transition-colors text-left ${
                               active
-                                ? 'border-[#FF5C1A] bg-[#FF5C1A]/12'
+                                ? 'border-[#F59E0B] bg-[#F59E0B]/12'
                                 : 'border-white/[0.08] bg-[#22202B] hover:border-white/[0.2]'
                             }`}
                           >
                             <div className="flex items-center justify-between mb-3">
                               <Icon
                                 size={16}
-                                className={active ? 'text-[#FF5C1A]' : 'text-white/55'}
+                                className={active ? 'text-[#F59E0B]' : 'text-white/55'}
                               />
-                              {active && <CheckCircle2 size={15} className="text-[#FF5C1A]" />}
+                              {active && <CheckCircle2 size={15} className="text-[#F59E0B]" />}
                             </div>
                             <div>
                               <div className="font-heading font-semibold text-white text-sm">
@@ -495,7 +495,7 @@ export default function BookingSection({ preselectedMethod }: BookingSectionProp
                       value={cargo.notes}
                       onChange={e => setCargo({ ...cargo, notes: e.target.value })}
                       placeholder="Fragile handling, temperature-sensitive, pickup window…"
-                      className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-4 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#FF5C1A] transition-colors resize-none"
+                      className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-4 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B] transition-colors resize-none"
                     />
                   </div>
                 </motion.div>
@@ -550,7 +550,7 @@ export default function BookingSection({ preselectedMethod }: BookingSectionProp
                       key={section.title}
                       className="bg-[#22202B] border border-white/[0.07] rounded-xl p-5"
                     >
-                      <div className="label-tag text-[#FF5C1A] mb-3">{section.title}</div>
+                      <div className="label-tag text-[#F59E0B] mb-3">{section.title}</div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5">
                         {section.rows.map(([k, v]) => (
                           <div key={k} className="min-w-0">
