@@ -202,7 +202,7 @@ function LeftLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }) 
         </g>
 
         {/* Accent dots & twinkling sparkles in clear space */}
-        <circle cx="302" cy="76" r="5" fill="#FCA5A5" />
+        <circle cx="302" cy="76" r="5" fill="#FACC15" />
         <circle cx="312" cy="296" r="7" fill="#A7F3D0" />
         <motion.path
           d="M204 78 L207 85 L214 88 L207 91 L204 98 L201 91 L194 88 L201 85 Z"
@@ -213,7 +213,7 @@ function LeftLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }) 
         />
         <motion.path
           d="M196 326 L198 331 L203 333 L198 335 L196 340 L194 335 L189 333 L194 331 Z"
-          fill="#FCA5A5"
+          fill="#FACC15"
           animate={reduceMotion ? undefined : { scale: [0.85, 1.2, 0.85], opacity: [0.6, 1, 0.6] }}
           transition={{ duration: 2.1, delay: 0.7, repeat: Infinity, ease: 'easeInOut' }}
           style={{ originX: '196px', originY: '333px' }}
@@ -282,7 +282,7 @@ function RightLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean })
           >
             <rect x="14" y="4" width="24" height="12" rx="2" fill="#93C5FD" />
             <rect x="40" y="4" width="22" height="12" rx="2" fill="#FDE68A" />
-            <rect x="8" y="18" width="28" height="12" rx="2" fill="#FCA5A5" />
+            <rect x="8" y="18" width="28" height="12" rx="2" fill="#F59E0B" />
             <rect x="38" y="18" width="26" height="12" rx="2" fill="#86EFAC" />
             <rect x="64" y="8" width="12" height="22" rx="2" fill="#E5E7EB" />
             <path d="M0 32 H84 L74 48 H10 Z" fill="#2A2936" />
@@ -442,7 +442,7 @@ function RightLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean })
           >
             <rect x="18" y="0" width="38" height="30" rx="5" fill="#FDE68A" />
             <rect x="33" y="0" width="8" height="10" fill="#FF5C1A" />
-            <rect x="0" y="32" width="36" height="30" rx="5" fill="#FCA5A5" />
+            <rect x="0" y="32" width="36" height="30" rx="5" fill="#F59E0B" />
             <rect x="38" y="32" width="36" height="30" rx="5" fill="#93C5FD" />
           </motion.g>
         </g>
@@ -475,113 +475,188 @@ function MobileLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: 'easeOut' }}
-      className="lg:hidden w-full max-w-[330px] mx-auto mb-6 select-none pointer-events-none"
+      className="lg:hidden w-full max-w-[350px] mx-auto mb-6 select-none pointer-events-none"
     >
       <svg
-        viewBox="0 0 360 130"
+        viewBox="0 0 380 155"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="w-full h-auto"
         aria-hidden="true"
       >
-        {/* Cargo Airplane (left) */}
-        <g transform="translate(14, 24) rotate(-14)">
+        {/* Dashed flight trajectory line behind the cargo airplane (same as web) */}
+        <motion.path
+          d="M12 62 Q40 48 68 38"
+          stroke="#FF5C1A"
+          strokeWidth="2"
+          strokeDasharray="4 6"
+          strokeLinecap="round"
+          animate={reduceMotion ? undefined : { strokeDashoffset: [0, -20] }}
+          transition={{ duration: 1.4, repeat: Infinity, ease: 'linear' }}
+        />
+
+        {/* Cargo Airplane (exact same artwork & flight animation as web) */}
+        <g transform="translate(52, 12) rotate(-12) scale(0.82)">
           <motion.g
             animate={
               reduceMotion
                 ? undefined
-                : { x: [-4, 6, -4], y: [2, -3, 2], rotate: [-2, 2, -2] }
+                : {
+                    x: [-6, 10, -6],
+                    y: [3, -5, 3],
+                    rotate: [-2, 2.5, -2],
+                  }
             }
-            transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ originX: '34px', originY: '20px' }}
+            transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ originX: '44px', originY: '26px' }}
           >
-            <rect x="4" y="14" width="60" height="14" rx="7" fill="#E5E7EB" />
-            <path d="M8 14 L2 2 L14 2 L19 14 Z" fill="#FF5C1A" />
-            <path d="M26 20 L44 36 L54 36 L41 20 Z" fill="#93C5FD" />
-            <path d="M28 14 L41 3 L49 3 L38 14 Z" fill="#CBD5E1" />
-            <path d="M55 16 C60 16, 63 18.5, 63 21 L55 21 Z" fill="#1F2937" />
+            <rect x="6" y="18" width="76" height="18" rx="9" fill="#E5E7EB" />
+            <path d="M10 18 L2 2 L18 2 L24 18 Z" fill="#FF5C1A" />
+            <path d="M34 26 L56 46 L68 46 L52 26 Z" fill="#93C5FD" />
+            <path d="M36 18 L52 4 L62 4 L48 18 Z" fill="#CBD5E1" />
+            <path d="M70 21 C76 21, 80 24, 80 27 L70 27 Z" fill="#1F2937" />
+            <circle cx="44" cy="25" r="2.2" fill="#1F2937" />
+            <circle cx="52" cy="25" r="2.2" fill="#1F2937" />
+            <circle cx="60" cy="25" r="2.2" fill="#1F2937" />
+            <motion.circle
+              cx="62"
+              cy="44"
+              r="2.4"
+              fill="#FF5C1A"
+              animate={reduceMotion ? undefined : { opacity: [0.2, 1, 0.2] }}
+              transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
+            />
           </motion.g>
         </g>
 
-        {/* Sealed Cargo Parcel (lower-left) */}
-        <g transform="translate(56, 76) rotate(-8)">
+        {/* Sealed Cardboard Cargo Parcel (lower-left, same as web) */}
+        <g transform="translate(36, 92) rotate(-8) scale(0.82)">
           <motion.g
-            animate={reduceMotion ? undefined : { y: [0, 3, 0] }}
-            transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+            animate={reduceMotion ? undefined : { y: [0, 4, 0], rotate: [0, -2, 0] }}
+            transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ originX: '26px', originY: '23px' }}
           >
-            <rect x="0" y="0" width="40" height="36" rx="7" fill="#FDE68A" />
-            <rect x="15" y="0" width="10" height="13" fill="#FF5C1A" />
-            <rect x="6" y="18" width="18" height="11" rx="2" fill="#FFFFFF" />
-            <rect x="9" y="21" width="11" height="2" rx="1" fill="#374151" />
+            <rect x="0" y="0" width="52" height="46" rx="8" fill="#FDE68A" />
+            <rect x="20" y="0" width="12" height="16" fill="#FF5C1A" />
+            <rect x="8" y="24" width="22" height="14" rx="2.5" fill="#FFFFFF" />
+            <rect x="11" y="27" width="14" height="2.5" rx="1" fill="#374151" />
+            <rect x="11" y="32" width="10" height="2" rx="1" fill="#9CA3AF" />
           </motion.g>
         </g>
 
-        {/* Express Delivery Truck (center) */}
-        <g transform="translate(126, 40)">
-          <line x1="-10" y1="62" x2="108" y2="62" stroke="#2D2B3B" strokeWidth="2.2" strokeLinecap="round" />
+        {/* Express Delivery Truck (exact same artwork, wind lines, headlight beam & streaming road as web) */}
+        <g transform="translate(132, 66) scale(0.84)">
+          <line x1="-24" y1="74" x2="156" y2="74" stroke="#2D2B3B" strokeWidth="2.5" strokeLinecap="round" />
           <motion.line
-            x1="-8"
-            y1="62"
-            x2="106"
-            y2="62"
+            x1="-20"
+            y1="74"
+            x2="152"
+            y2="74"
             stroke="#FF5C1A"
-            strokeWidth="2.2"
-            strokeDasharray="10 12"
+            strokeWidth="2.5"
+            strokeDasharray="12 14"
             strokeLinecap="round"
-            animate={reduceMotion ? undefined : { strokeDashoffset: [0, 44] }}
+            animate={reduceMotion ? undefined : { strokeDashoffset: [0, 52] }}
             transition={{ duration: 0.9, repeat: Infinity, ease: 'linear' }}
           />
+
+          <motion.line
+            x1="-26"
+            y1="22"
+            x2="-8"
+            y2="22"
+            stroke="#86EFAC"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            animate={reduceMotion ? undefined : { x: [0, -10, 0], opacity: [0.3, 0.95, 0.3] }}
+            transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          <motion.line
+            x1="-32"
+            y1="34"
+            x2="-10"
+            y2="34"
+            stroke="#86EFAC"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            animate={reduceMotion ? undefined : { x: [0, -12, 0], opacity: [0.9, 0.3, 0.9] }}
+            transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
+          />
+
           <motion.g
             animate={
               reduceMotion
                 ? undefined
-                : { x: [-2, 4, -2], y: [0, -1.4, 0] }
+                : {
+                    x: [-3, 5, -3],
+                    y: [0, -1.6, 0],
+                  }
             }
             transition={{
-              x: { duration: 3.2, repeat: Infinity, ease: 'easeInOut' },
+              x: { duration: 3.4, repeat: Infinity, ease: 'easeInOut' },
               y: { duration: 0.42, repeat: Infinity, ease: 'easeInOut' },
             }}
           >
-            <rect x="0" y="6" width="64" height="44" rx="8" fill="#86EFAC" />
-            <rect x="0" y="28" width="64" height="7" fill="#FF5C1A" />
-            <path d="M66 17 H88 C93 17 96 21 98 27 L99 50 H66 Z" fill="#F4F4F6" />
-            <path d="M72 22 H86 L90 33 H72 Z" fill="#1F2937" />
-            <rect x="94" y="38" width="5" height="5" rx="1.5" fill="#FDE047" />
-            {[19, 49, 83].map(cx => (
+            <rect x="0" y="6" width="82" height="54" rx="10" fill="#86EFAC" />
+            <rect x="0" y="34" width="82" height="9" fill="#FF5C1A" />
+            <rect x="14" y="16" width="38" height="5" rx="2.5" fill="#065F46" opacity="0.3" />
+            <rect x="14" y="25" width="24" height="4" rx="2" fill="#065F46" opacity="0.25" />
+
+            <path d="M84 20 H112 C118 20 122 25 124 32 L126 60 H84 Z" fill="#F4F4F6" />
+            <path d="M92 26 H110 L115 39 H92 Z" fill="#1F2937" />
+            <rect x="120" y="46" width="6" height="6" rx="2" fill="#FDE047" />
+            <motion.path
+              d="M128 46 L146 41 V57 L128 52 Z"
+              fill="#FDE047"
+              animate={reduceMotion ? undefined : { opacity: [0.15, 0.4, 0.15] }}
+              transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+            />
+
+            {[24, 62, 106].map(cx => (
               <g key={cx}>
-                <circle cx={cx} cy="52" r="9" fill="#1F2937" />
-                <circle cx={cx} cy="52" r="4.5" fill="#E5E7EB" />
+                <circle cx={cx} cy="62" r="11" fill="#1F2937" />
+                <circle cx={cx} cy="62" r="5.5" fill="#E5E7EB" />
                 <motion.g
                   animate={reduceMotion ? undefined : { rotate: 360 }}
                   transition={{ duration: 0.85, repeat: Infinity, ease: 'linear' }}
-                  style={{ originX: `${cx}px`, originY: '52px' }}
+                  style={{ originX: `${cx}px`, originY: '62px' }}
                 >
-                  <line x1={cx - 3.5} y1="52" x2={cx + 3.5} y2="52" stroke="#1F2937" strokeWidth="1.5" />
-                  <line x1={cx} y1="48.5" x2={cx} y2="55.5" stroke="#1F2937" strokeWidth="1.5" />
+                  <line x1={cx - 4} y1="62" x2={cx + 4} y2="62" stroke="#1F2937" strokeWidth="1.8" />
+                  <line x1={cx} y1="58" x2={cx} y2="66" stroke="#1F2937" strokeWidth="1.8" />
                 </motion.g>
               </g>
             ))}
           </motion.g>
         </g>
 
-        {/* Live GPS Location Pin (top-right) */}
-        <g transform="translate(226, 14) rotate(-8)">
+        {/* Live GPS Location Pin with radar ping (top-center/right, same as web) */}
+        <g transform="translate(216, 12) rotate(-10) scale(0.78)">
+          <motion.circle
+            cx="22"
+            cy="52"
+            r="6"
+            stroke="#FF5C1A"
+            strokeWidth="2"
+            fill="none"
+            animate={reduceMotion ? undefined : { r: [4, 16], opacity: [0.9, 0] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: 'easeOut' }}
+          />
           <motion.g
-            animate={reduceMotion ? undefined : { y: [0, -4, 0] }}
+            animate={reduceMotion ? undefined : { y: [0, -5, 0] }}
             transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
           >
             <path
-              d="M16 0 C7.2 0 0 7.2 0 16 C0 27 16 40 16 40 C16 40 32 27 32 16 C32 7.2 24.8 0 16 0 Z"
+              d="M22 0 C10 0 0 10 0 22 C0 37 22 54 22 54 C22 54 44 37 44 22 C44 10 34 0 22 0 Z"
               fill="#FF5C1A"
             />
-            <circle cx="16" cy="16" r="6.5" fill="#FFFFFF" />
+            <circle cx="22" cy="22" r="9" fill="#FFFFFF" />
           </motion.g>
         </g>
 
-        {/* Live Route Tracking Bubble (lower-right) */}
-        <g transform="translate(252, 62)">
+        {/* Live Route Tracking Bubble (top-right, same as web) */}
+        <g transform="translate(274, 48) scale(0.92)">
           <motion.g
-            animate={reduceMotion ? undefined : { y: [0, -2.5, 0] }}
+            animate={reduceMotion ? undefined : { y: [0, -3, 0] }}
             transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
           >
             <rect x="0" y="0" width="78" height="34" rx="17" fill="#D1FAE5" />
@@ -601,27 +676,27 @@ function MobileLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }
         </g>
 
         {/* Accent dots & sparkles */}
-        <circle cx="294" cy="24" r="6" fill="#93C5FD" />
+        <circle cx="316" cy="18" r="5.5" fill="#93C5FD" />
         <motion.path
-          d="M112 16 L114.5 22 L120.5 24.5 L114.5 27 L112 33 L109.5 27 L103.5 24.5 L109.5 22 Z"
+          d="M150 18 L152.5 24 L158.5 26.5 L152.5 29 L150 35 L147.5 29 L141.5 26.5 L147.5 24 Z"
           fill="#FDE047"
           animate={reduceMotion ? undefined : { scale: [0.85, 1.2, 0.85], opacity: [0.7, 1, 0.7] }}
           transition={{ duration: 2.2, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ originX: '112px', originY: '24px' }}
+          style={{ originX: '150px', originY: '26px' }}
         />
         <motion.path
-          d="M324 44 L326 48.5 L330.5 50.5 L326 52.5 L324 57 L322 52.5 L317.5 50.5 L322 48.5 Z"
+          d="M348 92 L350 96.5 L354.5 98.5 L350 100.5 L348 105 L346 100.5 L341.5 98.5 L346 96.5 Z"
           fill="#A7F3D0"
           animate={reduceMotion ? undefined : { scale: [0.85, 1.2, 0.85], opacity: [0.7, 1, 0.7] }}
           transition={{ duration: 2.4, delay: 0.4, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ originX: '324px', originY: '50px' }}
+          style={{ originX: '348px', originY: '98px' }}
         />
         <motion.path
-          d="M214 106 L216 110.5 L220.5 112.5 L216 114.5 L214 119 L212 114.5 L207.5 112.5 L212 110.5 Z"
-          fill="#FCA5A5"
+          d="M286 132 L288 136.5 L292.5 138.5 L288 140.5 L286 145 L284 140.5 L279.5 138.5 L284 136.5 Z"
+          fill="#FACC15"
           animate={reduceMotion ? undefined : { scale: [0.85, 1.2, 0.85], opacity: [0.65, 1, 0.65] }}
           transition={{ duration: 2.1, delay: 0.7, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ originX: '214px', originY: '112px' }}
+          style={{ originX: '286px', originY: '138px' }}
         />
       </svg>
     </motion.div>
@@ -634,7 +709,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center bg-[#121117] pt-24 pb-16 overflow-hidden"
+      className="relative lg:min-h-screen flex items-center justify-center bg-[#121117] pt-28 pb-16 lg:pt-24 lg:pb-16 overflow-hidden"
     >
       <div className="container-wide max-w-[1380px] w-full">
         <div className="grid grid-cols-1 lg:grid-cols-[230px_1fr_230px] xl:grid-cols-[290px_1fr_290px] items-center gap-8 lg:gap-6 xl:gap-10">

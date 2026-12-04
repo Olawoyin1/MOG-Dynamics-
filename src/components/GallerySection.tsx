@@ -93,8 +93,8 @@ const items: GalleryItem[] = [
     detail: 'Custom shock-proof boxing, moisture sealing, and airway-bill barcoding for fragile and commercial cargo.',
     Icon: PackageCheck,
     bentoCol: 'md:col-span-2 md:row-span-1',
-    iconBg: 'bg-rose-300/15 border-rose-300/30',
-    iconColor: 'text-rose-300',
+    iconBg: 'bg-amber-400/15 border-amber-400/30',
+    iconColor: 'text-amber-400',
   },
   {
     id: 7,

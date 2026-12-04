@@ -19,7 +19,7 @@
 /* ─── Base (layered so Tailwind v4 utilities always take priority) ─── */
 @layer base {
   html {
-    overflow-x: hidden;
+    overflow-x: clip;
     scroll-padding-top: 5.5rem;
     background-color: #121117;
   }
@@ -28,7 +28,7 @@
     font-family: 'Geist', sans-serif;
     background-color: #121117;
     color: #FFFFFF;
-    overflow-x: hidden;
+    overflow-x: clip;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
