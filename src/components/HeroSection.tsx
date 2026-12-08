@@ -31,8 +31,8 @@ function LeftLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }) 
           transition={{ duration: 1.4, repeat: Infinity, ease: 'linear' }}
         />
 
-        {/* Cargo Airplane (top-center/right, generous breathing room) */}
-        <g transform="translate(154, 14) rotate(-12)">
+        {/* Real Cargo Airplane (top-center/right, generous breathing room) */}
+        <g transform="translate(144, 6) rotate(-8)">
           <motion.g
             animate={
               reduceMotion
@@ -44,23 +44,15 @@ function LeftLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }) 
                   }
             }
             transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ originX: '44px', originY: '26px' }}
+            style={{ originX: '56px', originY: '32px' }}
           >
-            <rect x="6" y="18" width="76" height="18" rx="9" fill="#E5E7EB" />
-            <path d="M10 18 L2 2 L18 2 L24 18 Z" fill="#FF5C1A" />
-            <path d="M34 26 L56 46 L68 46 L52 26 Z" fill="#93C5FD" />
-            <path d="M36 18 L52 4 L62 4 L48 18 Z" fill="#CBD5E1" />
-            <path d="M70 21 C76 21, 80 24, 80 27 L70 27 Z" fill="#1F2937" />
-            <circle cx="44" cy="25" r="2.2" fill="#1F2937" />
-            <circle cx="52" cy="25" r="2.2" fill="#1F2937" />
-            <circle cx="60" cy="25" r="2.2" fill="#1F2937" />
-            <motion.circle
-              cx="62"
-              cy="44"
-              r="2.4"
-              fill="#FF5C1A"
-              animate={reduceMotion ? undefined : { opacity: [0.2, 1, 0.2] }}
-              transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
+            <image
+              href="/Images/pngtree-a-white-cargo-plane.png"
+              x="0"
+              y="0"
+              width="116"
+              height="65"
+              preserveAspectRatio="xMidYMid meet"
             />
           </motion.g>
         </g>
@@ -173,17 +165,20 @@ function LeftLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }) 
         </g>
 
         {/* Sealed Cardboard Cargo Parcel (lower-right) */}
-        <g transform="translate(230, 212) rotate(8)">
+        <g transform="translate(204, 198) rotate(5)">
           <motion.g
             animate={reduceMotion ? undefined : { y: [0, 4, 0], rotate: [0, -2, 0] }}
             transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ originX: '26px', originY: '23px' }}
+            style={{ originX: '48px', originY: '36px' }}
           >
-            <rect x="0" y="0" width="52" height="46" rx="8" fill="#FDE68A" />
-            <rect x="20" y="0" width="12" height="16" fill="#FF5C1A" />
-            <rect x="8" y="24" width="22" height="14" rx="2.5" fill="#FFFFFF" />
-            <rect x="11" y="27" width="14" height="2.5" rx="1" fill="#374151" />
-            <rect x="11" y="32" width="10" height="2" rx="1" fill="#9CA3AF" />
+            <image
+              href="/Images/cargo-package-delivery-box-box.png"
+              x="0"
+              y="0"
+              width="96"
+              height="72"
+              preserveAspectRatio="xMidYMid meet"
+            />
           </motion.g>
         </g>
 
@@ -268,7 +263,7 @@ function RightLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean })
         </g>
 
         {/* Sea Freight Container Ship (top-right, generous spacing from GPS pin) */}
-        <g transform="translate(206, 26) rotate(8)">
+        <g transform="translate(178, -6) rotate(4)">
           <motion.g
             animate={
               reduceMotion
@@ -279,21 +274,22 @@ function RightLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean })
                   }
             }
             transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ originX: '42px', originY: '36px' }}
+            style={{ originX: '64px', originY: '54px' }}
           >
-            <rect x="14" y="4" width="24" height="12" rx="2" fill="#93C5FD" />
-            <rect x="40" y="4" width="22" height="12" rx="2" fill="#FDE68A" />
-            <rect x="8" y="18" width="28" height="12" rx="2" fill="#F59E0B" />
-            <rect x="38" y="18" width="26" height="12" rx="2" fill="#86EFAC" />
-            <rect x="64" y="8" width="12" height="22" rx="2" fill="#E5E7EB" />
-            <path d="M0 32 H84 L74 48 H10 Z" fill="#2A2936" />
-            <rect x="12" y="35" width="60" height="3" rx="1.5" fill="#FF5C1A" />
+            <image
+              href="/Images/secret-tourism-traveling-the-world-on-a-cargo-ship-logistics.png"
+              x="0"
+              y="0"
+              width="128"
+              height="108"
+              preserveAspectRatio="xMidYMid meet"
+            />
           </motion.g>
           <motion.line
-            x1="4"
-            y1="54"
-            x2="80"
-            y2="54"
+            x1="14"
+            y1="96"
+            x2="116"
+            y2="96"
             stroke="#93C5FD"
             strokeWidth="2.5"
             strokeDasharray="10 8"
@@ -304,7 +300,7 @@ function RightLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean })
         </g>
 
         {/* Live Route Tracking Bubble (mid-right, well above the truck cab) */}
-        <g transform="translate(234, 126)">
+        <g transform="translate(242, 114)">
           <motion.g
             animate={reduceMotion ? undefined : { y: [0, -3, 0] }}
             transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
@@ -326,13 +322,13 @@ function RightLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean })
         </g>
 
         {/* Express Delivery Truck (Centerpiece with clear runway space) */}
-        <g transform="translate(76, 156)">
-          <line x1="-24" y1="74" x2="156" y2="74" stroke="#2D2B3B" strokeWidth="2.5" strokeLinecap="round" />
+        <g transform="translate(32, 142)">
+          <line x1="-14" y1="102" x2="262" y2="102" stroke="#2D2B3B" strokeWidth="2.5" strokeLinecap="round" />
           <motion.line
-            x1="-20"
-            y1="74"
-            x2="152"
-            y2="74"
+            x1="-10"
+            y1="102"
+            x2="258"
+            y2="102"
             stroke="#FF5C1A"
             strokeWidth="2.5"
             strokeDasharray="12 14"
@@ -342,10 +338,10 @@ function RightLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean })
           />
 
           <motion.line
-            x1="-26"
-            y1="22"
-            x2="-8"
-            y2="22"
+            x1="-22"
+            y1="42"
+            x2="-4"
+            y2="42"
             stroke="#86EFAC"
             strokeWidth="2.5"
             strokeLinecap="round"
@@ -353,10 +349,10 @@ function RightLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean })
             transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
           />
           <motion.line
-            x1="-32"
-            y1="34"
-            x2="-10"
-            y2="34"
+            x1="-28"
+            y1="58"
+            x2="-6"
+            y2="58"
             stroke="#86EFAC"
             strokeWidth="2.5"
             strokeLinecap="round"
@@ -378,40 +374,19 @@ function RightLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean })
               y: { duration: 0.42, repeat: Infinity, ease: 'easeInOut' },
             }}
           >
-            <rect x="0" y="6" width="82" height="54" rx="10" fill="#86EFAC" />
-            <rect x="0" y="34" width="82" height="9" fill="#FF5C1A" />
-            <rect x="14" y="16" width="38" height="5" rx="2.5" fill="#065F46" opacity="0.3" />
-            <rect x="14" y="25" width="24" height="4" rx="2" fill="#065F46" opacity="0.25" />
-
-            <path d="M84 20 H112 C118 20 122 25 124 32 L126 60 H84 Z" fill="#F4F4F6" />
-            <path d="M92 26 H110 L115 39 H92 Z" fill="#1F2937" />
-            <rect x="120" y="46" width="6" height="6" rx="2" fill="#FDE047" />
-            <motion.path
-              d="M128 46 L146 41 V57 L128 52 Z"
-              fill="#FDE047"
-              animate={reduceMotion ? undefined : { opacity: [0.15, 0.4, 0.15] }}
-              transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+            <image
+              href="/Images/white-delivery-truck.webp"
+              x="0"
+              y="0"
+              width="248"
+              height="126"
+              preserveAspectRatio="xMidYMid meet"
             />
-
-            {[24, 62, 106].map(cx => (
-              <g key={cx}>
-                <circle cx={cx} cy="62" r="11" fill="#1F2937" />
-                <circle cx={cx} cy="62" r="5.5" fill="#E5E7EB" />
-                <motion.g
-                  animate={reduceMotion ? undefined : { rotate: 360 }}
-                  transition={{ duration: 0.85, repeat: Infinity, ease: 'linear' }}
-                  style={{ originX: `${cx}px`, originY: '62px' }}
-                >
-                  <line x1={cx - 4} y1="62" x2={cx + 4} y2="62" stroke="#1F2937" strokeWidth="1.8" />
-                  <line x1={cx} y1="58" x2={cx} y2="66" stroke="#1F2937" strokeWidth="1.8" />
-                </motion.g>
-              </g>
-            ))}
           </motion.g>
         </g>
 
         {/* Customs Clearance Shield (bottom-left, clear spacing below road) */}
-        <g transform="translate(88, 272)">
+        <g transform="translate(76, 276)">
           <motion.g
             animate={reduceMotion ? undefined : { y: [0, -3.5, 0] }}
             transition={{ duration: 3.5, delay: 0.6, repeat: Infinity, ease: 'easeInOut' }}
@@ -436,15 +411,19 @@ function RightLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean })
         </g>
 
         {/* Warehouse / Stacked Freight Crates (bottom-right, clear separation) */}
-        <g transform="translate(214, 268) rotate(6)">
+        <g transform="translate(204, 266) rotate(4)">
           <motion.g
             animate={reduceMotion ? undefined : { y: [0, 3, 0] }}
             transition={{ duration: 4, delay: 0.3, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <rect x="18" y="0" width="38" height="30" rx="5" fill="#FDE68A" />
-            <rect x="33" y="0" width="8" height="10" fill="#FF5C1A" />
-            <rect x="0" y="32" width="36" height="30" rx="5" fill="#F59E0B" />
-            <rect x="38" y="32" width="36" height="30" rx="5" fill="#93C5FD" />
+            <image
+              href="/Images/cargo-package-delivery-box-box.png"
+              x="0"
+              y="0"
+              width="98"
+              height="74"
+              preserveAspectRatio="xMidYMid meet"
+            />
           </motion.g>
         </g>
 
@@ -496,8 +475,8 @@ function MobileLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }
           transition={{ duration: 1.4, repeat: Infinity, ease: 'linear' }}
         />
 
-        {/* Cargo Airplane (exact same artwork & flight animation as web) */}
-        <g transform="translate(52, 12) rotate(-12) scale(0.82)">
+        {/* Real Cargo Airplane (exact same artwork & flight animation as web) */}
+        <g transform="translate(46, 6) rotate(-8) scale(0.84)">
           <motion.g
             animate={
               reduceMotion
@@ -509,50 +488,45 @@ function MobileLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }
                   }
             }
             transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ originX: '44px', originY: '26px' }}
+            style={{ originX: '56px', originY: '32px' }}
           >
-            <rect x="6" y="18" width="76" height="18" rx="9" fill="#E5E7EB" />
-            <path d="M10 18 L2 2 L18 2 L24 18 Z" fill="#FF5C1A" />
-            <path d="M34 26 L56 46 L68 46 L52 26 Z" fill="#93C5FD" />
-            <path d="M36 18 L52 4 L62 4 L48 18 Z" fill="#CBD5E1" />
-            <path d="M70 21 C76 21, 80 24, 80 27 L70 27 Z" fill="#1F2937" />
-            <circle cx="44" cy="25" r="2.2" fill="#1F2937" />
-            <circle cx="52" cy="25" r="2.2" fill="#1F2937" />
-            <circle cx="60" cy="25" r="2.2" fill="#1F2937" />
-            <motion.circle
-              cx="62"
-              cy="44"
-              r="2.4"
-              fill="#FF5C1A"
-              animate={reduceMotion ? undefined : { opacity: [0.2, 1, 0.2] }}
-              transition={{ duration: 1.1, repeat: Infinity, ease: 'easeInOut' }}
+            <image
+              href="/Images/pngtree-a-white-cargo-plane.png"
+              x="0"
+              y="0"
+              width="116"
+              height="65"
+              preserveAspectRatio="xMidYMid meet"
             />
           </motion.g>
         </g>
 
         {/* Sealed Cardboard Cargo Parcel (lower-left, same as web) */}
-        <g transform="translate(36, 92) rotate(-8) scale(0.82)">
+        <g transform="translate(22, 86) rotate(-5)">
           <motion.g
             animate={reduceMotion ? undefined : { y: [0, 4, 0], rotate: [0, -2, 0] }}
             transition={{ duration: 3.8, repeat: Infinity, ease: 'easeInOut' }}
-            style={{ originX: '26px', originY: '23px' }}
+            style={{ originX: '38px', originY: '29px' }}
           >
-            <rect x="0" y="0" width="52" height="46" rx="8" fill="#FDE68A" />
-            <rect x="20" y="0" width="12" height="16" fill="#FF5C1A" />
-            <rect x="8" y="24" width="22" height="14" rx="2.5" fill="#FFFFFF" />
-            <rect x="11" y="27" width="14" height="2.5" rx="1" fill="#374151" />
-            <rect x="11" y="32" width="10" height="2" rx="1" fill="#9CA3AF" />
+            <image
+              href="/Images/cargo-package-delivery-box-box.png"
+              x="0"
+              y="0"
+              width="76"
+              height="58"
+              preserveAspectRatio="xMidYMid meet"
+            />
           </motion.g>
         </g>
 
         {/* Express Delivery Truck (exact same artwork, wind lines, headlight beam & streaming road as web) */}
-        <g transform="translate(132, 66) scale(0.84)">
-          <line x1="-24" y1="74" x2="156" y2="74" stroke="#2D2B3B" strokeWidth="2.5" strokeLinecap="round" />
+        <g transform="translate(116, 60) scale(0.92)">
+          <line x1="-22" y1="68" x2="180" y2="68" stroke="#2D2B3B" strokeWidth="2.5" strokeLinecap="round" />
           <motion.line
-            x1="-20"
-            y1="74"
-            x2="152"
-            y2="74"
+            x1="-18"
+            y1="68"
+            x2="176"
+            y2="68"
             stroke="#FF5C1A"
             strokeWidth="2.5"
             strokeDasharray="12 14"
@@ -563,9 +537,9 @@ function MobileLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }
 
           <motion.line
             x1="-26"
-            y1="22"
+            y1="26"
             x2="-8"
-            y2="22"
+            y2="26"
             stroke="#86EFAC"
             strokeWidth="2.5"
             strokeLinecap="round"
@@ -574,9 +548,9 @@ function MobileLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }
           />
           <motion.line
             x1="-32"
-            y1="34"
+            y1="38"
             x2="-10"
-            y2="34"
+            y2="38"
             stroke="#86EFAC"
             strokeWidth="2.5"
             strokeLinecap="round"
@@ -598,35 +572,14 @@ function MobileLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }
               y: { duration: 0.42, repeat: Infinity, ease: 'easeInOut' },
             }}
           >
-            <rect x="0" y="6" width="82" height="54" rx="10" fill="#86EFAC" />
-            <rect x="0" y="34" width="82" height="9" fill="#FF5C1A" />
-            <rect x="14" y="16" width="38" height="5" rx="2.5" fill="#065F46" opacity="0.3" />
-            <rect x="14" y="25" width="24" height="4" rx="2" fill="#065F46" opacity="0.25" />
-
-            <path d="M84 20 H112 C118 20 122 25 124 32 L126 60 H84 Z" fill="#F4F4F6" />
-            <path d="M92 26 H110 L115 39 H92 Z" fill="#1F2937" />
-            <rect x="120" y="46" width="6" height="6" rx="2" fill="#FDE047" />
-            <motion.path
-              d="M128 46 L146 41 V57 L128 52 Z"
-              fill="#FDE047"
-              animate={reduceMotion ? undefined : { opacity: [0.15, 0.4, 0.15] }}
-              transition={{ duration: 1.4, repeat: Infinity, ease: 'easeInOut' }}
+            <image
+              href="/Images/white-delivery-truck.webp"
+              x="0"
+              y="0"
+              width="172"
+              height="88"
+              preserveAspectRatio="xMidYMid meet"
             />
-
-            {[24, 62, 106].map(cx => (
-              <g key={cx}>
-                <circle cx={cx} cy="62" r="11" fill="#1F2937" />
-                <circle cx={cx} cy="62" r="5.5" fill="#E5E7EB" />
-                <motion.g
-                  animate={reduceMotion ? undefined : { rotate: 360 }}
-                  transition={{ duration: 0.85, repeat: Infinity, ease: 'linear' }}
-                  style={{ originX: `${cx}px`, originY: '62px' }}
-                >
-                  <line x1={cx - 4} y1="62" x2={cx + 4} y2="62" stroke="#1F2937" strokeWidth="1.8" />
-                  <line x1={cx} y1="58" x2={cx} y2="66" stroke="#1F2937" strokeWidth="1.8" />
-                </motion.g>
-              </g>
-            ))}
           </motion.g>
         </g>
 
@@ -714,7 +667,7 @@ export default function HeroSection() {
       className="relative lg:min-h-screen flex items-center justify-center bg-[#121117] pt-28 pb-16 lg:pt-24 lg:pb-16 overflow-hidden"
     >
       <div className="container-wide max-w-[1380px] w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-[230px_1fr_230px] xl:grid-cols-[290px_1fr_290px] items-center gap-8 lg:gap-6 xl:gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr_260px] xl:grid-cols-[320px_1fr_320px] items-center gap-8 lg:gap-6 xl:gap-10">
           {/* Left animated logistics illustration */}
           <div className="hidden lg:block">
             <LeftLogisticsIllustration reduceMotion={reduceMotion} />
