@@ -88,9 +88,9 @@ export function SelectTrigger({
       role="combobox"
       aria-expanded={open}
       onClick={() => setOpen(o => !o)}
-      className={`flex h-11 w-full items-center justify-between gap-2 rounded-lg border bg-[#1A1922] px-3.5 py-2 font-body text-sm text-white transition-colors focus:outline-none ${
+      className={`flex h-11 w-full items-center justify-between gap-2 rounded-lg border bg-[#1A1922] px-3.5 py-2 font-body text-sm text-white transition-colors focus:outline-none focus-visible:border-[#F59E0B]/75 ${
         open
-          ? 'border-[#F59E0B] ring-1 ring-[#F59E0B]'
+          ? 'border-[#F59E0B]/75'
           : 'border-white/[0.1] hover:border-white/25'
       } ${className}`}
       {...props}

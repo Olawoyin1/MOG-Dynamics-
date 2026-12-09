@@ -4,23 +4,23 @@ import { motion, useReducedMotion } from 'framer-motion'
 function LeftLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: -20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.65, ease: 'easeOut' }}
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
       className="relative w-full max-w-[340px] mx-auto select-none pointer-events-none"
     >
       <svg
         viewBox="0 0 360 380"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-auto"
+        className="w-full h-auto overflow-visible"
         aria-hidden="true"
       >
         {/* Flat matte backdrop circles */}
         <circle cx="145" cy="186" r="78" fill="#1A1923" />
         <circle cx="256" cy="292" r="48" fill="#1A1923" />
 
-        {/* Dashed flight trajectory behind the cargo airplane */}
+        {/* Dashed flight trajectory behind the cargo airplane (matches mobile streaming style) */}
         <motion.path
           d="M84 56 Q128 42 168 34"
           stroke="#FF5C1A"
@@ -31,29 +31,36 @@ function LeftLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }) 
           transition={{ duration: 1.4, repeat: Infinity, ease: 'linear' }}
         />
 
-        {/* Real Cargo Airplane (top-center/right, generous breathing room) */}
+        {/* Real Cargo Airplane (flies smoothly in from left screen edge, then gently hovers) */}
         <g transform="translate(144, 6) rotate(-8)">
           <motion.g
-            animate={
-              reduceMotion
-                ? undefined
-                : {
-                    x: [-6, 10, -6],
-                    y: [3, -5, 3],
-                    rotate: [-2, 2.5, -2],
-                  }
-            }
-            transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+            initial={reduceMotion ? false : { x: -320, y: 52, opacity: 0, rotate: -10 }}
+            animate={{ x: 0, y: 0, opacity: 1, rotate: 0 }}
+            transition={{ duration: 1.55, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             style={{ originX: '56px', originY: '32px' }}
           >
-            <image
-              href="/Images/pngtree-a-white-cargo-plane.png"
-              x="0"
-              y="0"
-              width="116"
-              height="65"
-              preserveAspectRatio="xMidYMid meet"
-            />
+            <motion.g
+              animate={
+                reduceMotion
+                  ? undefined
+                  : {
+                      x: [-6, 10, -6],
+                      y: [3, -5, 3],
+                      rotate: [-2, 2.5, -2],
+                    }
+              }
+              transition={{ duration: 4.2, delay: 1.75, repeat: Infinity, ease: 'easeInOut' }}
+              style={{ originX: '56px', originY: '32px' }}
+            >
+              <image
+                href="/Images/pngtree-a-white-cargo-plane.png"
+                x="0"
+                y="0"
+                width="116"
+                height="65"
+                preserveAspectRatio="xMidYMid meet"
+              />
+            </motion.g>
           </motion.g>
         </g>
 
@@ -222,16 +229,16 @@ function LeftLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }) 
 function RightLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: 20 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.65, ease: 'easeOut' }}
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
       className="relative w-full max-w-[340px] mx-auto select-none pointer-events-none"
     >
       <svg
         viewBox="0 0 360 380"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-auto"
+        className="w-full h-auto overflow-visible"
         aria-hidden="true"
       >
         {/* Flat matte backdrop circles */}
@@ -361,27 +368,33 @@ function RightLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean })
           />
 
           <motion.g
-            animate={
-              reduceMotion
-                ? undefined
-                : {
-                    x: [-3, 5, -3],
-                    y: [0, -1.6, 0],
-                  }
-            }
-            transition={{
-              x: { duration: 3.4, repeat: Infinity, ease: 'easeInOut' },
-              y: { duration: 0.42, repeat: Infinity, ease: 'easeInOut' },
-            }}
+            initial={reduceMotion ? false : { x: 340, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 1.55, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
-            <image
-              href="/Images/white-delivery-truck.webp"
-              x="0"
-              y="0"
-              width="248"
-              height="126"
-              preserveAspectRatio="xMidYMid meet"
-            />
+            <motion.g
+              animate={
+                reduceMotion
+                  ? undefined
+                  : {
+                      x: [-3, 5, -3],
+                      y: [0, -1.6, 0],
+                    }
+              }
+              transition={{
+                x: { duration: 3.4, delay: 1.85, repeat: Infinity, ease: 'easeInOut' },
+                y: { duration: 0.42, delay: 1.85, repeat: Infinity, ease: 'easeInOut' },
+              }}
+            >
+              <image
+                href="/Images/white-delivery-truck.webp"
+                x="0"
+                y="0"
+                width="248"
+                height="126"
+                preserveAspectRatio="xMidYMid meet"
+              />
+            </motion.g>
           </motion.g>
         </g>
 
@@ -452,16 +465,16 @@ function RightLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean })
 function MobileLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: -12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.55, ease: 'easeOut' }}
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.4, ease: 'easeOut' }}
       className="lg:hidden w-full max-w-[350px] mx-auto mb-6 select-none pointer-events-none"
     >
       <svg
         viewBox="0 0 380 155"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-auto"
+        className="w-full h-auto overflow-visible"
         aria-hidden="true"
       >
         {/* Dashed flight trajectory line behind the cargo airplane (same as web) */}
@@ -475,29 +488,36 @@ function MobileLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }
           transition={{ duration: 1.4, repeat: Infinity, ease: 'linear' }}
         />
 
-        {/* Real Cargo Airplane (exact same artwork & flight animation as web) */}
+        {/* Real Cargo Airplane (flies in from left screen edge, then hovers) */}
         <g transform="translate(46, 6) rotate(-8) scale(0.84)">
           <motion.g
-            animate={
-              reduceMotion
-                ? undefined
-                : {
-                    x: [-6, 10, -6],
-                    y: [3, -5, 3],
-                    rotate: [-2, 2.5, -2],
-                  }
-            }
-            transition={{ duration: 4.2, repeat: Infinity, ease: 'easeInOut' }}
+            initial={reduceMotion ? false : { x: -210, y: 32, opacity: 0, rotate: -10 }}
+            animate={{ x: 0, y: 0, opacity: 1, rotate: 0 }}
+            transition={{ duration: 1.45, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
             style={{ originX: '56px', originY: '32px' }}
           >
-            <image
-              href="/Images/pngtree-a-white-cargo-plane.png"
-              x="0"
-              y="0"
-              width="116"
-              height="65"
-              preserveAspectRatio="xMidYMid meet"
-            />
+            <motion.g
+              animate={
+                reduceMotion
+                  ? undefined
+                  : {
+                      x: [-6, 10, -6],
+                      y: [3, -5, 3],
+                      rotate: [-2, 2.5, -2],
+                    }
+              }
+              transition={{ duration: 4.2, delay: 1.65, repeat: Infinity, ease: 'easeInOut' }}
+              style={{ originX: '56px', originY: '32px' }}
+            >
+              <image
+                href="/Images/pngtree-a-white-cargo-plane.png"
+                x="0"
+                y="0"
+                width="116"
+                height="65"
+                preserveAspectRatio="xMidYMid meet"
+              />
+            </motion.g>
           </motion.g>
         </g>
 
@@ -559,27 +579,33 @@ function MobileLogisticsIllustration({ reduceMotion }: { reduceMotion: boolean }
           />
 
           <motion.g
-            animate={
-              reduceMotion
-                ? undefined
-                : {
-                    x: [-3, 5, -3],
-                    y: [0, -1.6, 0],
-                  }
-            }
-            transition={{
-              x: { duration: 3.4, repeat: Infinity, ease: 'easeInOut' },
-              y: { duration: 0.42, repeat: Infinity, ease: 'easeInOut' },
-            }}
+            initial={reduceMotion ? false : { x: 240, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            transition={{ duration: 1.45, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           >
-            <image
-              href="/Images/white-delivery-truck.webp"
-              x="0"
-              y="0"
-              width="172"
-              height="88"
-              preserveAspectRatio="xMidYMid meet"
-            />
+            <motion.g
+              animate={
+                reduceMotion
+                  ? undefined
+                  : {
+                      x: [-3, 5, -3],
+                      y: [0, -1.6, 0],
+                    }
+              }
+              transition={{
+                x: { duration: 3.4, delay: 1.75, repeat: Infinity, ease: 'easeInOut' },
+                y: { duration: 0.42, delay: 1.75, repeat: Infinity, ease: 'easeInOut' },
+              }}
+            >
+              <image
+                href="/Images/white-delivery-truck.webp"
+                x="0"
+                y="0"
+                width="172"
+                height="88"
+                preserveAspectRatio="xMidYMid meet"
+              />
+            </motion.g>
           </motion.g>
         </g>
 
@@ -673,42 +699,65 @@ export default function HeroSection() {
             <LeftLogisticsIllustration reduceMotion={reduceMotion} />
           </div>
 
-          {/* Center headline & pill CTAs */}
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: 'easeOut' }}
-            className="text-center max-w-3xl mx-auto px-1 min-w-0"
-          >
+          {/* Center headline & pill CTAs (arrive sequentially after plane & truck enter) */}
+          <div className="text-center max-w-3xl mx-auto px-1 min-w-0">
             {/* Mobile compact animated illustration cluster above headline */}
             <MobileLogisticsIllustration reduceMotion={reduceMotion} />
 
-            <h1 className="font-heading font-black tracking-[-0.04em] leading-[1.08] text-[clamp(1.72rem,6.5vw,2.35rem)] lg:text-[clamp(1.85rem,4.05vw,3.55rem)] text-white mb-4" style={{ fontWeight: 900 }}>
-              <span className="block whitespace-nowrap">Ship Local. Move Global.</span>
-              <span className="block">Delivered Right.</span>
+            <h1
+              className="font-heading font-black tracking-[-0.04em] leading-[1.08] text-[clamp(1.72rem,6.5vw,2.35rem)] lg:text-[clamp(1.85rem,4.05vw,3.55rem)] text-white mb-4"
+              style={{ fontWeight: 900 }}
+            >
+              <motion.span
+                initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
+                className="block whitespace-nowrap"
+              >
+                Ship Local. Move Global.
+              </motion.span>
+              <motion.span
+                initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55, delay: 1.72, ease: [0.22, 1, 0.36, 1] }}
+                className="block"
+              >
+                Delivered Right.
+              </motion.span>
             </h1>
 
-            <p className="font-body text-white/65 text-sm sm:text-base leading-relaxed max-w-[330px] sm:max-w-md mx-auto mb-8">
+            <motion.p
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 2.0, ease: [0.22, 1, 0.36, 1] }}
+              className="font-body text-white/65 text-sm sm:text-base leading-relaxed max-w-[330px] sm:max-w-md mx-auto mb-8"
+            >
               Import, export, and local freight from Lagos to 50+ countries. Tracked live from pickup to doorstep.
-            </p>
+            </motion.p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <button
+              <motion.button
                 type="button"
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 2.25, ease: [0.22, 1, 0.36, 1] }}
                 onClick={() => navigate('/booking')}
                 className="btn btn-primary w-[220px] sm:w-auto px-7 py-3.5 text-sm font-semibold"
               >
                 Book now
-              </button>
-              <button
+              </motion.button>
+              <motion.button
                 type="button"
+                initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 2.42, ease: [0.22, 1, 0.36, 1] }}
                 onClick={() => navigate('/tracking')}
                 className="btn btn-ghost w-[220px] sm:w-auto px-7 py-3.5 text-sm font-semibold"
               >
                 Track a shipment
-              </button>
+              </motion.button>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right animated logistics illustration */}
           <div className="hidden lg:block">

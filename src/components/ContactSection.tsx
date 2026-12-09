@@ -241,7 +241,7 @@ export default function ContactSection() {
                     placeholder="Tell us about your shipment weight, route, or enquiry…"
                     value={form.message}
                     onChange={e => setForm({ ...form, message: e.target.value })}
-                    className="w-full rounded-lg border border-white/[0.1] bg-[#1A1922] px-3.5 py-2.5 font-body text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-[#F59E0B] transition-colors resize-none"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#1A1922] px-3.5 py-2.5 font-body text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-[#F59E0B]/75 transition-colors resize-none"
                   />
                 </div>
 

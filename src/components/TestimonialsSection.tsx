@@ -317,7 +317,7 @@ export default function TestimonialsSection() {
                     placeholder="How was your shipment experience?"
                     value={story.note}
                     onChange={e => setStory({ ...story, note: e.target.value })}
-                    className="w-full rounded-lg border border-white/[0.1] bg-[#1A1922] px-3.5 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B] resize-none transition-colors"
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#1A1922] px-3.5 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B]/75 resize-none transition-colors"
                   />
                 </div>
 
