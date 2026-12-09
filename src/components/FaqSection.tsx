@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plus, Minus, ArrowRight } from 'lucide-react'
 
@@ -48,6 +49,7 @@ const faqs: FaqItem[] = [
 ]
 
 export default function FaqSection() {
+  const navigate = useNavigate()
   const [openId, setOpenId] = useState<string | null>(faqs[0].id)
 
   return (
@@ -69,7 +71,7 @@ export default function FaqSection() {
 
             <button
               type="button"
-              onClick={() => document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' })}
+              onClick={() => navigate('/contact')}
               className="btn btn-primary text-sm px-6 py-3"
             >
               Contact Support <ArrowRight size={14} />

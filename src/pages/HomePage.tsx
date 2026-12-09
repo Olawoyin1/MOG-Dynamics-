@@ -5,7 +5,6 @@ import ProcessSection from '../components/ProcessSection'
 import WhyChooseSection from '../components/WhyChooseSection'
 import TestimonialsSection from '../components/TestimonialsSection'
 import FaqSection from '../components/FaqSection'
-import ContactSection from '../components/ContactSection'
 
 export default function HomePage() {
   return (
@@ -17,7 +16,6 @@ export default function HomePage() {
       <WhyChooseSection />
       <TestimonialsSection />
       <FaqSection />
-      <ContactSection />
     </main>
   )
 }

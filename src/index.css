@@ -415,3 +415,11 @@ html.light .theme-dark-canvas {
 html.light .theme-dark-canvas .text-white\/55 { color: rgba(255, 255, 255, 0.62); }
 html.light .theme-dark-canvas .text-white\/35 { color: rgba(255, 255, 255, 0.42); }
 html.light .theme-dark-canvas .border-white\/\[0\.07\] { border-color: rgba(255, 255, 255, 0.08); }
+
+/* Interactive Map Embed Theme Filter */
+.contact-map-frame {
+  filter: invert(90%) hue-rotate(180deg) contrast(92%) grayscale(35%);
+}
+html.light .contact-map-frame {
+  filter: grayscale(15%);
+}

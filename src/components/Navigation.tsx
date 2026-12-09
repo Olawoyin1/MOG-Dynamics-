@@ -27,7 +27,7 @@ const links: NavLink[] = [
   { label: 'About',    href: '#about' },
   { label: 'Gallery',  href: '/gallery' },
   { label: 'FAQ',      href: '#faq' },
-  { label: 'Contact',  href: '#contact' },
+  { label: 'Contact',  href: '/contact' },
 ]
 
 interface NavigationProps {

@@ -16,7 +16,7 @@ const cols: Record<string, { label: string; target: string }[]> = {
     { label: 'About Us',           target: '#about' },
     { label: 'Operations Gallery', target: '/gallery' },
     { label: 'Partner Carriers',   target: '#services' },
-    { label: 'Contact Desk',       target: '#contact' },
+    { label: 'Contact Desk',       target: '/contact' },
   ],
   Support: [
     { label: 'Track Shipment',   target: '/tracking' },
@@ -24,7 +24,7 @@ const cols: Record<string, { label: string; target: string }[]> = {
     { label: 'Register Account', target: '/signup' },
     { label: 'Sign In',          target: '/login' },
     { label: 'FAQ',              target: '#faq' },
-    { label: 'Get a Quote',      target: '#contact' },
+    { label: 'Get a Quote',      target: '/contact' },
   ],
 }
 

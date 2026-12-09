@@ -9,6 +9,7 @@ import HomePage from './pages/HomePage'
 import TrackingPage from './pages/TrackingPage'
 import BookingPage from './pages/BookingPage'
 import GalleryPage from './pages/GalleryPage'
+import ContactPage from './pages/ContactPage'
 import SignupPage from './pages/SignupPage'
 import LoginPage from './pages/LoginPage'
 
@@ -65,6 +66,7 @@ function AppShell() {
         <Route path="/tracking" element={<TrackingPage />} />
         <Route path="/booking" element={<BookingPage />} />
         <Route path="/gallery" element={<GalleryPage />} />
+        <Route path="/contact" element={<ContactPage />} />
         <Route path="/signup" element={<SignupPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="*" element={<HomePage />} />

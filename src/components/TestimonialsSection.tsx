@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import { motion, useInView } from 'framer-motion'
-import { ShoppingBag, Factory, HeartPulse, Briefcase, MessageSquarePlus, Mail, CheckCircle2 } from 'lucide-react'
+import { ShoppingBag, Factory, HeartPulse, Briefcase, Mail, CheckCircle2, ArrowRight } from 'lucide-react'
+import { Input } from './ui/input'
+import { Label } from './ui/label'
 
 type PartnerId = 'dhl' | 'ups' | 'aramex' | 'fedex'
 
@@ -209,51 +211,48 @@ export default function TestimonialsSection() {
       </div>
 
       <div className="container-wide">
-        <div className="grid lg:grid-cols-12 gap-5 items-stretch">
+        <div className="border-t border-white/[0.08] pt-12 lg:pt-14 grid lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          {/* Industries We Move — Open Editorial 2x2 Grid (no boxes/cards) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.28 }}
-            className="lg:col-span-7 surface rounded-2xl p-6 sm:p-8"
+            transition={{ delay: 0.2 }}
+            className="lg:col-span-7"
           >
-            <div className="label-tag text-[#F59E0B] mb-5">Industries We Move</div>
-            <div className="grid sm:grid-cols-2 gap-4">
+            <div className="label-tag text-[#F59E0B] mb-7">Industries We Move</div>
+            <div className="grid sm:grid-cols-2 gap-x-10 gap-y-8">
               {sectors.map(({ Icon, title, desc }) => (
-                <div
-                  key={title}
-                  className="rounded-xl p-4 bg-[#22202B] border border-white/[0.06] flex items-start gap-3.5"
-                >
-                  <div className="w-9 h-9 rounded-lg bg-[#F59E0B]/15 border border-[#F59E0B]/25 flex items-center justify-center flex-shrink-0">
-                    <Icon size={16} className="text-[#F59E0B]" />
-                  </div>
+                <div key={title} className="flex items-start gap-3.5">
+                  <Icon size={18} className="text-[#F59E0B] flex-shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-heading font-semibold text-white text-sm mb-1">
+                    <h3 className="font-heading font-bold text-white text-base mb-1">
                       {title}
-                    </div>
-                    <div className="font-body text-white/50 text-xs leading-relaxed">
+                    </h3>
+                    <p className="font-body text-white/55 text-xs sm:text-sm leading-relaxed">
                       {desc}
-                    </div>
+                    </p>
                   </div>
                 </div>
               ))}
             </div>
           </motion.div>
 
+          {/* Shipped With Us Recently? — Clean Divider Column (no boxed card) */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.36 }}
-            className="lg:col-span-5 surface rounded-2xl p-6 sm:p-8 flex flex-col justify-between"
+            transition={{ delay: 0.28 }}
+            className="lg:col-span-5 lg:border-l lg:border-white/[0.08] lg:pl-10 flex flex-col justify-between"
           >
             {storySent ? (
-              <div className="my-auto text-center py-6">
-                <div className="w-12 h-12 rounded-full bg-[#F59E0B]/15 border border-[#F59E0B]/30 flex items-center justify-center mx-auto mb-4">
-                  <CheckCircle2 size={22} className="text-[#F59E0B]" />
+              <div className="py-4">
+                <div className="flex items-center gap-2.5 text-[#F59E0B] mb-3">
+                  <CheckCircle2 size={20} />
+                  <span className="font-heading font-bold text-lg text-white">
+                    Thank you for sharing!
+                  </span>
                 </div>
-                <h3 className="font-heading font-bold text-lg text-white mb-1.5">
-                  Thank you for sharing!
-                </h3>
-                <p className="font-body text-white/55 text-sm mb-5">
+                <p className="font-body text-white/55 text-sm leading-relaxed mb-5">
                   We appreciate your feedback on shipping with MOG Dynamics.
                 </p>
                 <button
@@ -263,7 +262,7 @@ export default function TestimonialsSection() {
                     setFeedbackOpen(false)
                     setStory({ name: '', company: '', note: '' })
                   }}
-                  className="btn btn-ghost text-xs"
+                  className="btn btn-ghost text-xs px-5 py-2.5"
                 >
                   Done
                 </button>
@@ -274,58 +273,69 @@ export default function TestimonialsSection() {
                   e.preventDefault()
                   setStorySent(true)
                 }}
-                className="flex flex-col gap-3"
+                className="flex flex-col gap-3.5"
               >
                 <div className="flex items-center justify-between mb-1">
                   <span className="label-tag text-[#F59E0B]">Share Feedback</span>
                   <button
                     type="button"
                     onClick={() => setFeedbackOpen(false)}
-                    className="font-body text-xs text-white/50 hover:text-white"
+                    className="font-body text-xs text-white/50 hover:text-white transition-colors"
                   >
                     Cancel
                   </button>
                 </div>
-                <input
-                  required
-                  placeholder="Your name"
-                  value={story.name}
-                  onChange={e => setStory({ ...story, name: e.target.value })}
-                  className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-3.5 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B]"
-                />
-                <input
-                  placeholder="Company (optional)"
-                  value={story.company}
-                  onChange={e => setStory({ ...story, company: e.target.value })}
-                  className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-3.5 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B]"
-                />
-                <textarea
-                  required
-                  rows={3}
-                  placeholder="How was your shipment experience?"
-                  value={story.note}
-                  onChange={e => setStory({ ...story, note: e.target.value })}
-                  className="w-full bg-[#121117] border border-white/[0.09] rounded-xl px-3.5 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B] resize-none"
-                />
-                <button type="submit" className="btn btn-primary text-xs w-full">
-                  Submit Feedback
+
+                <div className="grid sm:grid-cols-2 gap-3">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="story-name">Your Name</Label>
+                    <Input
+                      id="story-name"
+                      required
+                      placeholder="Your name"
+                      value={story.name}
+                      onChange={e => setStory({ ...story, name: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="story-company">Company</Label>
+                    <Input
+                      id="story-company"
+                      placeholder="Optional"
+                      value={story.company}
+                      onChange={e => setStory({ ...story, company: e.target.value })}
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="story-note">Delivery Experience</Label>
+                  <textarea
+                    id="story-note"
+                    required
+                    rows={3}
+                    placeholder="How was your shipment experience?"
+                    value={story.note}
+                    onChange={e => setStory({ ...story, note: e.target.value })}
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#1A1922] px-3.5 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B] resize-none transition-colors"
+                  />
+                </div>
+
+                <button type="submit" className="btn btn-primary text-xs px-6 py-3 self-start">
+                  Submit Feedback <ArrowRight size={13} />
                 </button>
               </form>
             ) : (
-              <>
-                <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#24222D] border border-white/[0.08] flex items-center justify-center mb-5">
-                    <MessageSquarePlus size={18} className="text-[#F59E0B]" />
-                  </div>
-                  <h3 className="font-heading font-bold text-xl text-white mb-2.5">
-                    Shipped with us recently?
-                  </h3>
-                  <p className="font-body text-white/50 text-sm leading-relaxed mb-6">
-                    We are curating verified client stories across West Africa and global corridors. Share your delivery experience directly with our team.
-                  </p>
-                </div>
+              <div>
+                <div className="label-tag text-[#F59E0B] mb-3">Client Stories</div>
+                <h3 className="font-heading font-bold text-xl sm:text-2xl text-white mb-2.5">
+                  Shipped with us recently?
+                </h3>
+                <p className="font-body text-white/55 text-sm leading-relaxed mb-6">
+                  We are curating verified client stories across West Africa and global corridors. Share your delivery experience directly with our team.
+                </p>
 
-                <div className="flex flex-wrap gap-2.5">
+                <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="button"
                     onClick={() => setFeedbackOpen(true)}
@@ -335,12 +345,13 @@ export default function TestimonialsSection() {
                   </button>
                   <a
                     href="mailto:info@mogdynamics.com?subject=Client%20Feedback"
-                    className="btn btn-ghost text-xs px-5 py-2.5"
+                    className="inline-flex items-center gap-1.5 font-body text-xs text-white/65 hover:text-[#F59E0B] transition-colors px-2 py-2"
                   >
-                    <Mail size={13} /> info@mogdynamics.com
+                    <Mail size={13} className="text-[#F59E0B]" />
+                    <span>info@mogdynamics.com</span>
                   </a>
                 </div>
-              </>
+              </div>
             )}
           </motion.div>
         </div>

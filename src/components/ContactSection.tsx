@@ -1,6 +1,8 @@
-import { useState, useRef } from 'react'
-import { motion, useInView } from 'framer-motion'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, ArrowUpRight } from 'lucide-react'
+import { Input } from './ui/input'
+import { Label } from './ui/label'
 
 const info = [
   {
@@ -29,192 +31,138 @@ const info = [
   },
 ]
 
-function Field({
-  label,
-  placeholder,
-  value,
-  onChange,
-  type = 'text',
-  req = false,
-  rows,
-}: {
-  label: string
-  placeholder: string
-  value: string
-  onChange: (v: string) => void
-  type?: string
-  req?: boolean
-  rows?: number
-}) {
-  const cls =
-    'w-full bg-[#121117] border border-white/[0.09] rounded-xl px-4 py-2.5 font-body text-sm text-white placeholder-white/25 focus:outline-none focus:border-[#F59E0B] transition-colors'
-  return (
-    <div>
-      <label className="font-body text-white/60 text-xs mb-1.5 block">
-        {label}
-        {req && <span className="text-[#F59E0B] ml-1">*</span>}
-      </label>
-      {rows ? (
-        <textarea
-          rows={rows}
-          required={req}
-          placeholder={placeholder}
-          value={value}
-          onChange={e => onChange(e.target.value)}
-          className={cls + ' resize-none'}
-        />
-      ) : (
-        <input
-          type={type}
-          required={req}
-          placeholder={placeholder}
-          value={value}
-          onChange={e => onChange(e.target.value)}
-          className={cls}
-        />
-      )}
-    </div>
-  )
-}
-
 export default function ContactSection() {
-  const ref = useRef<HTMLElement>(null)
-  const inView = useInView(ref, { once: true, margin: '-10%' })
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [sent, setSent] = useState(false)
 
   return (
-    <section id="contact" ref={ref} className="bg-[#121117] section-gap overflow-hidden">
+    <section id="contact" className="bg-[#121117] pt-14 pb-20 sm:pt-16 sm:pb-24 overflow-hidden">
       <div className="container-wide">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          className="section-label"
-        >
-          <span className="label-tag text-[#F59E0B]">Contact</span>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-12 gap-6 items-end mb-12">
-          <div className="lg:col-span-7 overflow-hidden">
-            <motion.h2
-              initial={{ y: 64 }}
-              animate={inView ? { y: 0 } : {}}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="display-lg text-white"
-            >
-              Let's move your
-            </motion.h2>
-            <motion.h2
-              initial={{ y: 64 }}
-              animate={inView ? { y: 0 } : {}}
-              transition={{ duration: 0.75, delay: 0.07, ease: [0.22, 1, 0.36, 1] }}
-              className="display-lg text-[#F59E0B]"
-            >
-              cargo together.
-            </motion.h2>
-          </div>
+        {/* Editorial Header */}
+        <div className="grid lg:grid-cols-12 gap-6 items-end pb-10 mb-12 border-b border-white/[0.08]">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.24 }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="lg:col-span-7"
+          >
+            <div className="section-label mb-3">
+              <span className="label-tag text-[#F59E0B]">Contact</span>
+            </div>
+            <h1 className="display-lg text-white">
+              Let&apos;s move your <span className="text-[#F59E0B]">cargo together.</span>
+            </h1>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08 }}
             className="lg:col-span-5"
           >
-            <p className="font-body text-white/50 text-sm sm:text-base leading-relaxed">
+            <p className="font-body text-white/55 text-sm sm:text-base leading-relaxed">
               Reach out to our operations desk for freight quotes, customs consultation, or shipment support.
             </p>
           </motion.div>
         </div>
 
-        <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          {/* Left: Clean Borderless Info List + Live Map Background */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.16 }}
-            className="lg:col-span-5 flex flex-col gap-3.5"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.12 }}
+            className="lg:col-span-5 flex flex-col gap-8"
           >
-            {info.map(({ Icon, label, value, href }) => {
-              const inner = (
-                <div className="flex gap-3.5 items-start">
-                  <div className="w-9 h-9 rounded-xl flex-shrink-0 flex items-center justify-center bg-[#24222D] border border-white/[0.08]">
-                    <Icon size={15} className="text-[#F59E0B]" />
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="label-tag text-white/40 mb-0.5">{label}</div>
-                    <div className="font-heading font-semibold text-white text-sm leading-snug break-words">
-                      {value}
+            <div className="divide-y divide-white/[0.08]">
+              {info.map(({ Icon, label, value, href }) => {
+                const row = (
+                  <div className="flex items-start justify-between gap-4 py-4">
+                    <div className="flex items-start gap-3.5 min-w-0">
+                      <Icon size={16} className="text-[#F59E0B] flex-shrink-0 mt-1" />
+                      <div className="min-w-0">
+                        <div className="label-tag text-white/45 mb-1">{label}</div>
+                        <div className="font-heading font-semibold text-white text-sm leading-snug break-words">
+                          {value}
+                        </div>
+                      </div>
                     </div>
+                    {href && (
+                      <ArrowUpRight
+                        size={14}
+                        className="text-white/35 group-hover:text-[#F59E0B] transition-colors flex-shrink-0 mt-1"
+                      />
+                    )}
                   </div>
-                  {href && (
-                    <ArrowUpRight
-                      size={14}
-                      className="text-white/35 group-hover:text-[#F59E0B] transition-colors flex-shrink-0 mt-1"
-                    />
-                  )}
-                </div>
-              )
+                )
 
-              return href ? (
-                <a
-                  key={label}
-                  href={href}
-                  target={href.startsWith('http') ? '_blank' : undefined}
-                  rel={href.startsWith('http') ? 'noreferrer' : undefined}
-                  className="group surface rounded-2xl p-4 sm:p-5 hover:border-white/[0.2] transition-colors"
-                >
-                  {inner}
-                </a>
-              ) : (
-                <div key={label} className="surface rounded-2xl p-4 sm:p-5">
-                  {inner}
-                </div>
-              )
-            })}
+                return href ? (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith('http') ? '_blank' : undefined}
+                    rel={href.startsWith('http') ? 'noreferrer' : undefined}
+                    className="group block hover:opacity-90 transition-opacity first:pt-0"
+                  >
+                    {row}
+                  </a>
+                ) : (
+                  <div key={label}>{row}</div>
+                )
+              })}
+            </div>
 
-            <a
-              href="https://maps.google.com/?q=4+Kolawole+Odunsi+Ikeja+Lagos+Nigeria"
-              target="_blank"
-              rel="noreferrer"
-              className="group surface rounded-2xl overflow-hidden flex-1 min-h-[168px] relative flex flex-col items-center justify-center p-5 hover:border-[#F59E0B]/50 transition-colors"
-            >
-              <div className="flex flex-col items-center text-center gap-2">
-                <div className="relative">
-                  <span className="absolute inset-0 rounded-full bg-[#F59E0B]/35 animate-ping" />
-                  <div className="relative w-10 h-10 rounded-full bg-[#F59E0B] flex items-center justify-center">
-                    <MapPin size={17} className="text-[#121117]" />
-                  </div>
+            {/* Real Embedded Map Background */}
+            <div className="relative rounded-2xl overflow-hidden bg-[#16151D] h-64 sm:h-72">
+              <iframe
+                title="MOG Dynamics Ikeja Hub Map"
+                src="https://maps.google.com/maps?q=4%20Kolawole%20Odunsi,%20Ikeja,%20Lagos,%20Nigeria&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="contact-map-frame absolute inset-0 w-full h-full border-0"
+              />
+
+              {/* Compact Top-Right External Maps Pill */}
+              <a
+                href="https://maps.google.com/?q=4+Kolawole+Odunsi+Ikeja+Lagos+Nigeria"
+                target="_blank"
+                rel="noreferrer"
+                className="absolute top-3 right-3 z-10 inline-flex items-center gap-1 rounded-full bg-[#F59E0B] hover:bg-[#FBBF24] text-[#121117] font-heading font-semibold text-[11px] px-3 py-1.5 transition-colors"
+              >
+                Open in Maps <ArrowUpRight size={12} />
+              </a>
+
+              {/* Minimal Bottom-Left Hub Pin Badge */}
+              <div className="pointer-events-none absolute bottom-3 left-3 z-10 flex items-center gap-2.5 rounded-xl bg-[#16151D]/95 border border-white/[0.1] px-3.5 py-2">
+                <div className="w-7 h-7 rounded-full bg-[#F59E0B] flex items-center justify-center flex-shrink-0">
+                  <MapPin size={13} className="text-[#121117]" />
                 </div>
                 <div>
-                  <div className="font-heading font-bold text-white text-sm">
-                    MOG Dynamics Hub
-                  </div>
-                  <div className="font-body text-white/50 text-xs">
-                    Ikeja, Lagos · 6.6018° N, 3.3515° E
-                  </div>
+                  <div className="font-heading font-bold text-white text-xs">MOG Dynamics Hub</div>
+                  <div className="font-body text-white/55 text-[11px]">Ikeja, Lagos</div>
                 </div>
-                <span className="label-tag text-[#FACC15] opacity-85 group-hover:opacity-100 inline-flex items-center gap-1 mt-1">
-                  Open in Maps <ArrowUpRight size={11} />
-                </span>
               </div>
-            </a>
+            </div>
           </motion.div>
 
+          {/* Right: Clean Minimal Message Form */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.24 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.18 }}
             className="lg:col-span-7"
           >
             {sent ? (
-              <div className="surface rounded-2xl p-10 flex flex-col items-center justify-center text-center h-full min-h-[360px]">
+              <div className="rounded-2xl bg-[#16151D] border border-white/[0.07] p-10 flex flex-col items-center justify-center text-center min-h-[420px]">
                 <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ type: 'spring', stiffness: 200 }}
-                  className="w-14 h-14 rounded-full bg-[#F59E0B]/15 border border-[#F59E0B]/30 flex items-center justify-center mb-5"
+                  initial={{ scale: 0.6, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+                  className="w-14 h-14 rounded-full bg-[#F59E0B]/15 flex items-center justify-center mb-5"
                 >
                   <CheckCircle2 size={28} className="text-[#F59E0B]" />
                 </motion.div>
-                <h3 className="font-heading font-bold text-2xl text-white mb-2">Message Sent</h3>
+                <h2 className="font-heading font-bold text-2xl text-white mb-2">Message Sent</h2>
                 <p className="font-body text-white/55 leading-relaxed mb-6 text-sm max-w-sm">
                   Thanks for reaching out, <strong className="text-white">{form.name}</strong>. Our Lagos operations team will respond within 24 hours.
                 </p>
@@ -235,45 +183,70 @@ export default function ContactSection() {
                   e.preventDefault()
                   setSent(true)
                 }}
-                className="surface rounded-2xl p-6 sm:p-8 flex flex-col gap-5 h-full justify-between"
+                className="rounded-2xl bg-[#16151D] border border-white/[0.07] p-6 sm:p-8 flex flex-col gap-5"
               >
-                <div className="flex flex-col gap-5">
-                  <h3 className="font-heading font-bold text-xl text-white">Send a Message</h3>
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <Field
-                      label="Your Name"
+                <div className="pb-4 border-b border-white/[0.07]">
+                  <h2 className="font-heading font-bold text-xl text-white">Send a Message</h2>
+                  <p className="font-body text-white/45 text-xs mt-1">
+                    Our dispatch coordinators typically reply within a few business hours.
+                  </p>
+                </div>
+
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div className="space-y-1.5">
+                    <Label htmlFor="contact-name">
+                      Your Name<span className="text-[#F59E0B] ml-1">*</span>
+                    </Label>
+                    <Input
+                      id="contact-name"
+                      required
                       placeholder="John Doe"
                       value={form.name}
-                      onChange={v => setForm({ ...form, name: v })}
-                      req
-                    />
-                    <Field
-                      label="Email"
-                      placeholder="john@example.com"
-                      value={form.email}
-                      onChange={v => setForm({ ...form, email: v })}
-                      type="email"
-                      req
+                      onChange={e => setForm({ ...form, name: e.target.value })}
                     />
                   </div>
-                  <Field
-                    label="Subject"
+                  <div className="space-y-1.5">
+                    <Label htmlFor="contact-email">
+                      Email<span className="text-[#F59E0B] ml-1">*</span>
+                    </Label>
+                    <Input
+                      id="contact-email"
+                      type="email"
+                      required
+                      placeholder="john@example.com"
+                      value={form.email}
+                      onChange={e => setForm({ ...form, email: e.target.value })}
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5">
+                  <Label htmlFor="contact-subject">Subject</Label>
+                  <Input
+                    id="contact-subject"
                     placeholder="Air freight quote · Lagos to London"
                     value={form.subject}
-                    onChange={v => setForm({ ...form, subject: v })}
-                  />
-                  <Field
-                    label="Message"
-                    placeholder="Tell us about your shipment weight, route, or enquiry…"
-                    value={form.message}
-                    onChange={v => setForm({ ...form, message: v })}
-                    rows={5}
-                    req
+                    onChange={e => setForm({ ...form, subject: e.target.value })}
                   />
                 </div>
 
-                <div className="pt-2">
-                  <button type="submit" className="btn btn-primary px-7 py-3">
+                <div className="space-y-1.5">
+                  <Label htmlFor="contact-message">
+                    Message<span className="text-[#F59E0B] ml-1">*</span>
+                  </Label>
+                  <textarea
+                    id="contact-message"
+                    required
+                    rows={5}
+                    placeholder="Tell us about your shipment weight, route, or enquiry…"
+                    value={form.message}
+                    onChange={e => setForm({ ...form, message: e.target.value })}
+                    className="w-full rounded-lg border border-white/[0.1] bg-[#1A1922] px-3.5 py-2.5 font-body text-sm text-white placeholder:text-white/25 focus:outline-none focus:border-[#F59E0B] transition-colors resize-none"
+                  />
+                </div>
+
+                <div className="pt-1">
+                  <button type="submit" className="btn btn-primary px-7 py-3 text-sm font-semibold">
                     Send Message <Send size={14} />
                   </button>
                 </div>

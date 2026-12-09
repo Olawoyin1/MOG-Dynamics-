@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import {
   motion,
   useScroll,
+  useSpring,
   useTransform,
   useMotionValueEvent,
   useReducedMotion,
@@ -671,12 +672,12 @@ function StackingServiceCard({
         top: `${cardTop}px`,
         zIndex: 10 + index,
       }}
-      className="sticky rounded-3xl p-5 sm:p-8 lg:p-9 bg-[#1A1922] min-h-[390px] sm:min-h-[340px] lg:min-h-[350px] flex items-center"
+      className="sticky will-change-transform overflow-hidden rounded-3xl p-4 sm:p-7 lg:p-9 bg-[#1A1922] border border-white/[0.06] h-[410px] sm:h-[430px] lg:h-[360px] flex"
     >
-      <div className="w-full grid lg:grid-cols-12 gap-5 lg:gap-9 items-center">
+      <div className="w-full h-full flex flex-col lg:grid lg:grid-cols-12 gap-3.5 sm:gap-5 lg:gap-9 lg:items-center">
         {/* Left: Text & CTA */}
-        <div className="lg:col-span-6 order-2 lg:order-1">
-          <div className="flex flex-wrap items-center gap-2.5 mb-3.5">
+        <div className="lg:col-span-6 order-2 lg:order-1 flex-1 flex flex-col min-h-0">
+          <div className="flex flex-wrap items-center gap-2 mb-2 lg:mb-3.5">
             <span className="inline-flex items-center gap-1.5 font-heading font-bold text-xs px-3 py-1 rounded-full bg-[#F59E0B] text-[#121117]">
               <Icon size={13} />
               {service.shortLabel}
@@ -686,21 +687,21 @@ function StackingServiceCard({
             </span>
           </div>
 
-          <h3 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl text-white mb-2.5 leading-tight">
+          <h3 className="font-heading font-extrabold text-xl sm:text-3xl lg:text-4xl text-white mb-1.5 lg:mb-2.5 leading-tight line-clamp-1">
             {service.title}
           </h3>
 
-          <p className="font-body text-white/60 text-sm sm:text-base leading-relaxed mb-4 max-w-xl">
+          <p className="font-body text-white/60 text-xs sm:text-sm lg:text-base leading-relaxed mb-2.5 lg:mb-4 max-w-xl line-clamp-3">
             {service.desc}
           </p>
 
-          <div className="flex flex-wrap gap-2 mb-5">
+          <div className="flex flex-wrap gap-1.5 lg:gap-2 mb-3 lg:mb-5">
             {service.highlights.map(h => (
               <span
                 key={h}
-                className="inline-flex items-center gap-1.5 font-body text-xs text-white/75 bg-[#262532] rounded-full px-3 py-1.5"
+                className="inline-flex items-center gap-1.5 font-body text-[11px] lg:text-xs text-white/75 bg-[#262532] rounded-full px-2.5 lg:px-3 py-1 lg:py-1.5"
               >
-                <CheckCircle2 size={12} className="text-[#F59E0B] flex-shrink-0" />
+                <CheckCircle2 size={11} className="text-[#F59E0B] flex-shrink-0" />
                 {h}
               </span>
             ))}
@@ -709,15 +710,15 @@ function StackingServiceCard({
           <button
             type="button"
             onClick={() => onBook(service.method)}
-            className="btn btn-primary px-6 py-3 text-sm font-semibold"
+            className="btn btn-primary mt-auto self-start px-5 py-2.5 lg:px-6 lg:py-3 text-xs sm:text-sm font-semibold"
           >
             Book {service.title} <ArrowUpRight size={15} />
           </button>
         </div>
 
         {/* Right: Large Animated Scene Stage */}
-        <div className="lg:col-span-6 order-1 lg:order-2">
-          <div className="w-full h-36 sm:h-48 lg:h-60 rounded-2xl bg-[#13121A] p-3 sm:p-5 flex items-center justify-center overflow-hidden">
+        <div className="lg:col-span-6 order-1 lg:order-2 flex-shrink-0">
+          <div className="w-full h-28 sm:h-36 lg:h-60 rounded-2xl bg-[#13121A] p-2.5 sm:p-4 lg:p-5 flex items-center justify-center overflow-hidden">
             <StageScene type={service.art} reduceMotion={reduceMotion} />
           </div>
         </div>
@@ -758,11 +759,17 @@ export default function ServicesSection({ onSelectMethod }: ServicesSectionProps
 
   const { scrollYProgress } = useScroll({
     target: stackRef,
-    offset: ['start 260px', 'end 640px'],
+    offset: ['start 240px', 'end 620px'],
   })
 
-  const truckLeft = useTransform(scrollYProgress, [0, 1], ['8%', '92%'])
-  const roadFillWidth = useTransform(scrollYProgress, [0, 1], ['8%', '92%'])
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 150,
+    damping: 26,
+    mass: 0.25,
+  })
+
+  const truckLeft = useTransform(smoothProgress, [0, 1], ['8%', '92%'])
+  const roadFillWidth = useTransform(smoothProgress, [0, 1], ['8%', '92%'])
 
   useMotionValueEvent(scrollYProgress, 'change', latest => {
     const next = Math.min(
@@ -793,18 +800,18 @@ export default function ServicesSection({ onSelectMethod }: ServicesSectionProps
     >
       <div className="container-wide w-full">
         {/* Sticky Top Header + Connected Freight Highway Bar */}
-        <div ref={headerRef} className="sticky top-20 z-30 bg-[#121117] pt-2 pb-4 mb-4">
-          <div className="mb-4">
-            <div className="section-label mb-1.5">
+        <div ref={headerRef} className="sticky top-20 z-30 bg-[#121117] pt-1 sm:pt-2 pb-2.5 sm:pb-4 mb-2.5 sm:mb-4">
+          <div className="mb-2.5 sm:mb-4">
+            <div className="section-label mb-1 sm:mb-1.5">
               <span className="label-tag text-[#F59E0B]">What We Do</span>
             </div>
-            <h2 className="font-heading font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-tight text-white">
+            <h2 className="font-heading font-extrabold text-xl sm:text-3xl lg:text-4xl tracking-tight text-white">
               Logistics <span className="text-[#F59E0B]">without limits.</span>
             </h2>
           </div>
 
           {/* Highway Bar with Moving Semi-Truck */}
-          <div className="bg-[#1A1922] rounded-2xl px-4 sm:px-6 pt-8 pb-3 relative">
+          <div className="bg-[#1A1922] rounded-2xl px-4 sm:px-6 pt-6 sm:pt-8 pb-2.5 sm:pb-3 relative">
             <div className="relative h-7 flex items-center">
               <div className="absolute inset-x-0 h-3.5 rounded-full bg-[#121117] border border-white/[0.08]" />
               <div
@@ -882,7 +889,7 @@ export default function ServicesSection({ onSelectMethod }: ServicesSectionProps
                 onBook={handleBookService}
               />
               {idx < services.length - 1 && (
-                <div className="h-[42vh]" aria-hidden="true" />
+                <div className="h-[220px] sm:h-[260px] lg:h-[340px]" aria-hidden="true" />
               )}
             </Fragment>
           ))}

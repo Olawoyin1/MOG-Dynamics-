@@ -683,7 +683,7 @@ export default function HeroSection() {
             {/* Mobile compact animated illustration cluster above headline */}
             <MobileLogisticsIllustration reduceMotion={reduceMotion} />
 
-            <h1 className="font-heading font-black tracking-[-0.03em] leading-[1.12] text-[clamp(1.38rem,5.7vw,2.35rem)] lg:text-[clamp(1.85rem,4.05vw,3.55rem)] text-white mb-4">
+            <h1 className="font-heading font-black tracking-[-0.04em] leading-[1.08] text-[clamp(1.72rem,6.5vw,2.35rem)] lg:text-[clamp(1.85rem,4.05vw,3.55rem)] text-white mb-4" style={{ fontWeight: 900 }}>
               <span className="block whitespace-nowrap">Ship Local. Move Global.</span>
               <span className="block">Delivered Right.</span>
             </h1>
